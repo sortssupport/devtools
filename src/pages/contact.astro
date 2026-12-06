@@ -1,5 +1,29 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-const title='Contact ParserDevTools — Feedback & Support';const description='Contact ParserDevTools by email or submit a static no-backend support form.';const url='https://parserdevtools.com/contact';
+import FaqList from '../components/FaqList.astro';
+const title = 'Contact Support | DevTools';
+const description = 'Contact the DevTools team at SortsToolTech with feedback, corrections, or partnership questions.';
+const url = 'https://devtools.sortstooltech.com/contact';
+const faq = [
+  { question: 'How can I contact DevTools support?', answer: 'Email support@sortstooltech.com for feedback and corrections.' },
+  { question: 'What should I include in a bug report?', answer: 'Describe the tool, steps to reproduce, expected behavior, and browser details; do not include private data.' },
+  { question: 'Can I send sensitive tool input for support?', answer: 'Please do not send credentials, tokens, private source files, or other sensitive values in a support request.' },
+  { question: 'Does submitting the form upload tool data?', answer: 'No. The form only sends the message you submit and is separate from the local tool workspaces.' },
+];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url}><article class="panel" style="padding:28px;max-width:760px"><h1>Contact</h1><p>For feedback, corrections or partnership questions, email <a href="mailto:hello@parserdevtools.com">hello@parserdevtools.com</a>.</p><h2>Static message form</h2><p class="muted">Messages are submitted directly through the configured FormSubmit email service.</p><form action="https://formsubmit.co/hello@parserdevtools.com" method="POST" style="display:grid;gap:12px"><input name="name" required placeholder="Name" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"/><input name="email" type="email" required placeholder="Email" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"/><textarea name="message" required minlength="10" placeholder="Message" style="min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"></textarea><input type="hidden" name="_subject" value="ParserDevTools website inquiry"/><button type="submit" style="padding:12px;border:0;border-radius:8px;background:#0891b2;color:white">Send message</button></form></article></ToolLayout>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <article class="panel" style="padding:28px;max-width:760px">
+    <h1>Contact DevTools Support</h1>
+    <p>DevTools is operated by <a href="https://sortstooltech.com">SortsToolTech</a>. For feedback, corrections, or partnership questions, email <a href="mailto:support@sortstooltech.com">support@sortstooltech.com</a>.</p>
+    <h2>Support form</h2>
+    <p class="muted">Messages are submitted through the configured FormSubmit email service. Do not include passwords, tokens, or private source data.</p>
+    <form action="https://formsubmit.co/support@sortstooltech.com" method="POST" style="display:grid;gap:12px">
+      <input name="name" required placeholder="Name" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit" />
+      <input name="email" type="email" required placeholder="Email" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit" />
+      <textarea name="message" required minlength="10" placeholder="Message" style="min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"></textarea>
+      <input type="hidden" name="_subject" value="DevTools support inquiry" />
+      <button type="submit" style="padding:12px;border:0;border-radius:8px;background:#0891b2;color:white">Send message</button>
+    </form>
+    <FaqList items={faq} />
+  </article>
+</ToolLayout>

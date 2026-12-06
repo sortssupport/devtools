@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import XmlFormatter from '../components/XmlFormatter';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'XML Formatter & Validator | DevTools';
+const description = 'Format, indent, minify, and validate XML in your browser. The XML formatter never uploads your documents.';
+const url = 'https://devtools.sortstooltech.com/xml-formatter';
+const faq = [
+  { question: 'Does the XML formatter upload my file?', answer: 'No. XML parsing and serialization use browser APIs locally; your document is not sent to an application server.' },
+  { question: 'Can I choose indentation?', answer: 'Yes. Choose two or four spaces before formatting, and the XML output will use that indentation.' },
+  { question: 'How does XML validation work?', answer: 'The browser XML parser checks well-formed syntax and reports parser errors such as unclosed elements or malformed markup.' },
+  { question: 'Can I minify XML?', answer: 'Yes. Minification removes whitespace between tags while retaining text content and markup from the parsed XML document.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>XML Formatter, Beautifier &amp; Validator</h1>
+  <p class="muted">Format, minify, and validate well-formed XML locally.</p>
+  <p class="privacy-note">Runs in your browser — nothing is uploaded.</p>
+  <XmlFormatter client:load />
+  <ToolGuide title="the XML formatter and validator" description={description} faq={faq} guide="For example, paste a compact XML configuration with nested elements, select two or four spaces, then format it to inspect the hierarchy. Use Validate XML before sharing a document with an API or parser. Minification removes inter-element whitespace, but avoid using it when whitespace text nodes are meaningful to the consuming application. This tool checks XML well-formedness, not a document's conformance to a particular DTD or XSD." />
+</ToolLayout>

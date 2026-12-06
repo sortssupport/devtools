@@ -3,7 +3,7 @@ import { Download, Braces } from 'lucide-react';
 import CopyButton from './CopyButton';
 import { track } from './analytics';
 
-const sample = { name: 'ParserDevTools', local: true, tools: ['JSON', 'JWT', 'Regex'], nested: { count: 7 } };
+const sample = { name: 'DevTools', local: true, tools: ['JSON', 'JWT', 'Regex'], nested: { count: 7 } };
 
 export default function JsonFormatter() {
   const [input, setInput] = useState(JSON.stringify(sample, null, 2));

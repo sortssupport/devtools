@@ -1,5 +1,26 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
-const title='About ParserDevTools — Privacy-First Utilities';const description='Learn how ParserDevTools creates fast, local-first developer utilities for data and frontend professionals.';const url='https://parserdevtools.com/about';
+import FaqList from '../components/FaqList.astro';
+const title = 'About | DevTools';
+const description = 'Learn about DevTools, the browser-local developer utility platform operated by SortsToolTech.';
+const url = 'https://devtools.sortstooltech.com/about';
+const faq = [
+  { question: 'What is DevTools?', answer: 'DevTools is a browser-based platform operated by SortsToolTech for formatting, converting, comparing, and inspecting developer data.' },
+  { question: 'Does the service store tool inputs?', answer: 'No. The tools process entered data locally and do not send it to an application server.' },
+  { question: 'Do I need an account?', answer: 'No account is needed to use the available client-side tools.' },
+  { question: 'Which tools are available?', answer: 'The site includes JSON, XML, HTML, CSS, JavaScript, SQL, YAML, CSV, Markdown, JWT, regex, cron, and encoding utilities.' },
+];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url}><article class="panel" style="padding:28px;max-width:900px"><h1>About ParserDevTools</h1><p>ParserDevTools is a privacy-first collection of browser-native developer utilities. Our mission is to reduce friction for frontend engineers, backend developers, QA specialists and data professionals without creating a server that stores their work.</p><h2>Fast by default</h2><p>The site is statically generated and deploys as portable assets to a CDN edge. Interactive tools hydrate only when needed, keeping navigation responsive and hosting costs negligible.</p><h2>Private by architecture</h2><p>Tool calculations execute in your browser. This reduces exposure for credentials, staging payloads and private configuration while keeping useful developer workflows available on any network.</p><h2>Built for practical work</h2><p>The suite covers JSON validation and formatting, JSON comparison, type inference, JWT claim inspection, regex testing, cron prediction, encoding and cryptographic hashing.</p></article></ToolLayout>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <article class="panel" style="padding:28px;max-width:900px">
+    <h1>About DevTools</h1>
+    <p><a href="https://devtools.sortstooltech.com">DevTools</a> is a privacy-first collection of browser-native developer utilities operated by <a href="https://sortstooltech.com">SortsToolTech</a>. It is designed to reduce friction for frontend engineers, backend developers, QA specialists, and data professionals without creating an application server that stores their working data.</p>
+    <h2>Fast by default</h2>
+    <p>The site is statically generated and served as portable assets at the CDN edge. Interactive tools run in the browser, keeping navigation responsive and making each utility available without an account or a backend conversion service.</p>
+    <h2>Private by architecture</h2>
+    <p>Tool calculations execute in your browser. This reduces exposure for credentials, staging payloads, and private configuration. No content entered into a formatter or converter is sent to an application API.</p>
+    <h2>Built for practical work</h2>
+    <p>The suite covers data validation and formatting, code minification, conversion, comparison, JWT claim inspection, regex testing, cron prediction, Markdown preview, encoding, and hashing. Always review generated results in the target parser or runtime before shipping.</p>
+    <FaqList items={faq} />
+  </article>
+</ToolLayout>

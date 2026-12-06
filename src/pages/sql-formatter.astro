@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import SqlFormatterTool from '../components/SqlFormatterTool';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'SQL Formatter & Beautifier | DevTools';
+const description = 'Format SQL queries for standard SQL, PostgreSQL, MySQL, or SQLite. Adjust keyword casing locally in your browser.';
+const url = 'https://devtools.sortstooltech.com/sql-formatter';
+const faq = [
+  { question: 'Which SQL dialects are supported?', answer: 'Choose Standard SQL, PostgreSQL, MySQL, or SQLite; formatting is dialect-aware but does not execute or validate queries.' },
+  { question: 'Can I change SQL keyword casing?', answer: 'Yes. Turn uppercase keywords on or off; identifiers and string values are preserved as input.' },
+  { question: 'Does this tool run my query?', answer: 'No. It only formats query text locally and never connects to a database.' },
+  { question: 'Is query text uploaded?', answer: 'No. Formatting takes place in the browser using the SQL formatter library.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>SQL Formatter &amp; Beautifier</h1>
+  <p class="muted">Format SQL for common database dialects and choose keyword casing.</p>
+  <p class="privacy-note">Queries stay in your browser — no database or server connection.</p>
+  <SqlFormatterTool client:load />
+  <ToolGuide title="the SQL formatter" description={description} faq={faq} guide="Choose the dialect that matches the target database, paste a query, and format it before reviewing joins, filters, and nested expressions. Keyword capitalization can improve readability in code reviews, while the selected dialect guides functions and syntax layout. Formatting is lexical only: it does not parse a schema, check permissions, verify query plans, or execute statements. Always test data-changing SQL in a controlled environment and use transactions or backups where appropriate." />
+</ToolLayout>

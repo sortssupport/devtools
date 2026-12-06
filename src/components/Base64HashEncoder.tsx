@@ -3,7 +3,7 @@ import CopyButton from './CopyButton';
 import { track } from './analytics';
 
 export default function Base64HashEncoder() {
-  const [input, setInput] = useState('ParserDevTools');
+  const [input, setInput] = useState('DevTools');
   const [output, setOutput] = useState('');
   const [count, setCount] = useState(5);
 
@@ -50,7 +50,7 @@ export default function Base64HashEncoder() {
     <div className="panel" style={{ padding: 16 }}>
       <div className="toolbar">
         <div className="toolbar-group">
-          <button type="button" className="btn" onClick={() => setInput('ParserDevTools')}>
+          <button type="button" className="btn" onClick={() => setInput('DevTools')}>
             Load Sample
           </button>
           <button

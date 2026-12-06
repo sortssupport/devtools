@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import YamlJsonConverter from '../components/YamlJsonConverter';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'YAML to JSON Converter | DevTools';
+const description = 'Convert YAML to JSON or JSON to YAML locally. See parser syntax errors without sending configuration to a server.';
+const url = 'https://devtools.sortstooltech.com/yaml-to-json';
+const faq = [
+  { question: 'Can this convert JSON back to YAML?', answer: 'Yes. Use the JSON to YAML action to parse JSON and serialize it as readable YAML in the browser.' },
+  { question: 'How are YAML syntax errors shown?', answer: 'Parser errors include the location and message reported by js-yaml, helping identify indentation or scalar issues.' },
+  { question: 'Is YAML data sent to a server?', answer: 'No. Parsing and conversion run locally in the browser; the page makes no conversion API request.' },
+  { question: 'Does conversion preserve comments?', answer: 'No. Parsing into a data structure discards YAML comments and formatting, so keep the original file if those matter.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>YAML to JSON &amp; JSON to YAML Converter</h1>
+  <p class="muted">Convert configuration data in either direction and inspect local parser errors.</p>
+  <p class="privacy-note">Configuration stays in your browser — nothing is uploaded.</p>
+  <YamlJsonConverter client:load />
+  <ToolGuide title="the YAML and JSON converter" description={description} faq={faq} guide="Paste YAML and select YAML to JSON to inspect the parsed structure, or provide valid JSON and select JSON to YAML to create a readable configuration draft. YAML indentation is significant, so check spaces around nested mappings and sequence items when parsing fails. Conversion preserves data values where possible but not comments, anchors, quoting style, or original whitespace. Review environment-specific types and quoting before replacing a deployment configuration file." />
+</ToolLayout>

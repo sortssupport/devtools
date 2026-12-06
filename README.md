@@ -1,4 +1,4 @@
-# ParserDevTools
+# DevTools by SortsToolTech
 
 A privacy-first, 100% client-side developer utility workbench built with **Astro 5**, **React 19** islands, **TypeScript**, and **Tailwind CSS v4**. Every parser, validator, encoder, diff, and schedule calculation runs locally in the browser—no user data is ever uploaded or stored on a server.
 
@@ -17,6 +17,8 @@ A privacy-first, 100% client-side developer utility workbench built with **Astro
 | **Base64, URL & Crypto Hash Encoder** | `/base64-hash-encoder` | Base64, Base64URL, URL encode/decode, Web Crypto `SHA-256` & `SHA-512` hashing, and bulk UUID v4 generation |
 
 Additional static pages: `/about`, `/privacy-policy`, `/terms`, and `/contact`.
+
+Additional client-side tools: `/xml-formatter`, `/html-formatter`, `/css-minifier`, `/js-minifier`, `/sql-formatter`, `/yaml-to-json`, `/json-to-csv`, and `/markdown-editor`.
 
 ---
 
@@ -47,7 +49,7 @@ Additional static pages: `/about`, `/privacy-policy`, `/terms`, and `/contact`.
 ## Project Structure
 
 ```text
-srotstoolstack/
+devtools/
 ├── public/
 │   ├── ads.txt                 # AdSense publisher declaration
 │   └── favicon.svg
@@ -128,7 +130,7 @@ Copy `.env.example` to `.env` for local configuration, or set these in your host
 
 | Variable | Description |
 | --- | --- |
-| `PUBLIC_SITE_URL` | Canonical production URL (defaults to `https://parserdevtools.com`) |
+| `PUBLIC_SITE_URL` | Canonical production URL (defaults to `https://devtools.sortstooltech.com`) |
 | `PUBLIC_ADSENSE_CLIENT_ID` | Google AdSense publisher ID (`ca-pub-...`) |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics beacon token |
 | `PUBLIC_GA4_ID` | Google Analytics 4 measurement ID (`G-...`) |
@@ -156,7 +158,11 @@ Copy `.env.example` to `.env` for local configuration, or set these in your host
 ```powershell
 npx wrangler login
 npm run build
-npx wrangler pages deploy dist --project-name srotstoolstack
+npx wrangler pages deploy dist --project-name devtools-sortstooltech
 ```
+
+Configure `devtools.sortstooltech.com` as a custom domain on the Cloudflare Pages project before relying on its canonical URLs. In Cloudflare DNS, add a CNAME named `devtools` pointing to `devtools-sortstooltech.pages.dev`; follow Cloudflare's Pages custom-domain instructions and verify HTTPS.
+
+The GitHub repository is `https://github.com/sortssupport/devtools`.
 
 For custom domain setup, Search Console/Bing sitemap submission (`sitemap-index.xml`), analytics verification, and AdSense approval steps, see [POST_DEPLOYMENT.md](POST_DEPLOYMENT.md).

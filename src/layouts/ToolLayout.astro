@@ -15,15 +15,13 @@ const { title, description, canonical, url, faq = [] } = Astro.props;
 const adsense = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID;
 const ga4 = import.meta.env.PUBLIC_GA4_ID;
 const cf = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
-const tools = [
-  ['JSON Formatter', '/json-formatter'],
-  ['JSON Diff', '/json-diff'],
-  ['JSON to TypeScript', '/json-to-typescript'],
-  ['JWT Decoder', '/jwt-decoder'],
-  ['Regex Tester', '/regex-tester'],
-  ['Cron Generator', '/cron-expression-generator'],
-  ['Base64 & Hash', '/base64-hash-encoder'],
+const groups = [
+  { name: 'JSON & Data', tools: [['JSON Formatter & Minifier', '/json-formatter'], ['JSON to TypeScript', '/json-to-typescript'], ['JSON to CSV', '/json-to-csv'], ['YAML to JSON', '/yaml-to-json']] },
+  { name: 'Code Formatters & Minifiers', tools: [['XML Formatter', '/xml-formatter'], ['HTML Formatter', '/html-formatter'], ['CSS Minifier', '/css-minifier'], ['JavaScript Minifier', '/js-minifier'], ['SQL Formatter', '/sql-formatter']] },
+  { name: 'Encoders, Security & Testers', tools: [['JWT Decoder', '/jwt-decoder'], ['Base64, URL & Hash', '/base64-hash-encoder'], ['Regex Tester', '/regex-tester'], ['Cron Generator', '/cron-expression-generator']] },
+  { name: 'Editors & Diff', tools: [['JSON & Text Diff', '/json-diff'], ['Markdown Editor', '/markdown-editor']] },
 ];
+const tools = groups.flatMap((group) => group.tools);
 ---
 <!doctype html>
 <html lang="en">
@@ -32,8 +30,10 @@ const tools = [
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="application-name" content="DevTools" />
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DevTools by SortsToolTech" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -54,11 +54,12 @@ const tools = [
 <body>
   <header id="site-header" class="site-header">
     <div style="display:flex;align-items:center;gap:24px">
-      <a href="/" class="brand-logo">
-        <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack — Every Developer Tool. One Workspace." style="height:52px;width:auto;display:block;border-radius:6px;background:#fff;padding:2px 6px" />
+      <a href="/" class="brand-logo" aria-label="DevTools by SortsToolTech home" style="display:grid;line-height:1.1">
+        <strong style="font-size:20px">DevTools</strong>
+        <span class="muted" style="font-size:11px">by SortsToolTech</span>
       </a>
       <nav class="nav-links-desktop" aria-label="Primary">
-        <a href="/" class={`nav-link ${url === 'https://parserdevtools.com' ? 'nav-link-active' : ''}`}>All Tools</a>
+        <a href="/" class={`nav-link ${url === 'https://devtools.sortstooltech.com' ? 'nav-link-active' : ''}`}>All Tools</a>
         <a href="/json-formatter" class={`nav-link ${url.endsWith('/json-formatter') ? 'nav-link-active' : ''}`}>JSON</a>
         <a href="/jwt-decoder" class={`nav-link ${url.endsWith('/jwt-decoder') ? 'nav-link-active' : ''}`}>JWT</a>
         <a href="/regex-tester" class={`nav-link ${url.endsWith('/regex-tester') ? 'nav-link-active' : ''}`}>Regex</a>
@@ -80,10 +81,15 @@ const tools = [
 
   <div style="display:grid;grid-template-columns:220px minmax(0,1fr)">
     <aside class="desktop-sidebar" style="border-right:1px solid var(--line);padding:16px 12px;min-height:calc(100vh - 72px);position:sticky;top:0;height:100vh;background:var(--bg)">
-      <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:4px 10px 8px">Tools</div>
-      <nav style="display:grid;gap:2px">
-        {tools.map(([name, path]) => (
-          <a href={path} class={`nav-link ${url.endsWith(path) ? 'nav-link-active' : ''}`}>{name}</a>
+      <div style="padding:4px 10px 8px"><strong style="font-size:14px">DevTools</strong><div class="muted" style="font-size:11px">by SortsToolTech</div></div>
+      <nav style="display:grid;gap:12px">
+        {groups.map((group) => (
+          <section>
+            <h2 style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:4px 10px;margin:0">{group.name}</h2>
+            <div style="display:grid;gap:2px">
+              {group.tools.map(([name, path]) => <a href={path} class={`nav-link ${url.endsWith(path) ? 'nav-link-active' : ''}`}>{name}</a>)}
+            </div>
+          </section>
         ))}
       </nav>
     </aside>
@@ -106,13 +112,13 @@ const tools = [
         </div>
         <div class="footer-grid">
           <div>
-            <a href="/" class="brand-logo footer-float-logo" style="margin-bottom:10px">
-              <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack" style="height:40px;width:auto;display:block;border-radius:5px;background:#fff;padding:2px 6px" />
+            <a href="/" class="brand-logo footer-float-logo" aria-label="DevTools by SortsToolTech home" style="margin-bottom:10px;display:grid;line-height:1.1">
+              <strong>DevTools</strong><span class="muted" style="font-size:11px">by SortsToolTech</span>
             </a>
             <p class="muted" style="font-size:13px;line-height:1.6;margin:0 0 10px;max-width:300px">
               Fast, browser-local developer utilities. Your JSON, JWTs, regexes, and keys never leave this tab.
             </p>
-            <div class="muted" style="font-size:12px">© {new Date().getFullYear()} SORTS ToolStack. All rights reserved.</div>
+            <div class="muted" style="font-size:12px">© {new Date().getFullYear()} SortsToolTech. All rights reserved.</div>
           </div>
           <div class="footer-col">
             <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">Developer Tools</div>

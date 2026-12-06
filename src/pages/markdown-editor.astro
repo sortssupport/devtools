@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import MarkdownEditor from '../components/MarkdownEditor';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'Markdown Editor & Preview | DevTools';
+const description = 'Write Markdown with a live sanitized HTML preview, word and character counts, and local Markdown or HTML export.';
+const url = 'https://devtools.sortstooltech.com/markdown-editor';
+const faq = [
+  { question: 'Is the Markdown preview safe for untrusted input?', answer: 'Rendered HTML is sanitized with DOMPurify before display; still review links and exported content before publishing.' },
+  { question: 'Does the editor save or upload my draft?', answer: 'No. Draft content remains in the current browser page and is not sent to a server.' },
+  { question: 'Can I export Markdown and HTML?', answer: 'Yes. Download the source as .md or export the sanitized preview as a standalone HTML file.' },
+  { question: 'How are word and character counts calculated?', answer: 'Words are separated by whitespace, and character count uses the source string length including spaces and punctuation.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Markdown Editor &amp; Live HTML Preview</h1>
+  <p class="muted">Edit Markdown, inspect a sanitized live preview, and export locally.</p>
+  <p class="privacy-note">Your draft stays in this browser tab.</p>
+  <MarkdownEditor client:load />
+  <ToolGuide title="the Markdown editor and preview" description={description} faq={faq} guide="Write headings, lists, links, code fences, and emphasis in the source pane while checking the rendered preview beside it. The preview passes generated HTML through DOMPurify in the browser before inserting it, which helps remove active markup from user-authored content. The .html export contains that sanitized preview, while .md preserves the source text. Word count treats whitespace-separated tokens as words, so it is a useful estimate rather than a language-aware editorial count." />
+</ToolLayout>

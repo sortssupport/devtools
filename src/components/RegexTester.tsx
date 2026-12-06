@@ -3,7 +3,7 @@ import { track } from './analytics';
 
 export default function RegexTester() {
   const [pattern, setPattern] = useState('[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}');
-  const [text, setText] = useState('Contact ada@parserdevtools.com or help@parserdevtools.com');
+  const [text, setText] = useState('Contact ada@example.com or help@example.com');
   const [flags, setFlags] = useState('gi');
   const presets = [
     ['Email', '[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}', 'gi'],
@@ -34,7 +34,7 @@ export default function RegexTester() {
             className="btn"
             onClick={() => {
               setPattern('[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}');
-              setText('Contact ada@parserdevtools.com or help@parserdevtools.com');
+              setText('Contact ada@example.com or help@example.com');
               setFlags('gi');
             }}
           >

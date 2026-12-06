@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CodeFormatter from '../components/CodeFormatter';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'HTML Formatter & Beautifier | DevTools';
+const description = 'Beautify HTML and check explicit tag pairing in your browser. Format markup locally without uploading source files.';
+const url = 'https://devtools.sortstooltech.com/html-formatter';
+const faq = [
+  { question: 'Does HTML formatting send my source anywhere?', answer: 'No. The formatter uses the browser DOM parser and all entered HTML stays in this browser tab.' },
+  { question: 'Does it repair malformed HTML?', answer: 'The browser parser normalizes some HTML errors; the explicit tag check also reports unmatched or unclosed tags.' },
+  { question: 'Can I select indentation?', answer: 'Yes. Choose two or four spaces before formatting the parsed document.' },
+  { question: 'Does the formatter preserve exact source text?', answer: 'No. Parsing and re-serialization can normalize markup, attributes, and optional HTML tags; compare output before replacing originals.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>HTML Formatter &amp; Beautifier</h1>
+  <p class="muted">Beautify HTML and check explicit tag closure in your browser.</p>
+  <p class="privacy-note">Runs locally in your browser — nothing is uploaded.</p>
+  <CodeFormatter language="html" client:load />
+  <ToolGuide title="the HTML formatter" description={description} faq={faq} guide="Paste a complete HTML fragment or document, choose indentation, and run the explicit tag check before reviewing the formatted output. The browser's HTML parser constructs a document tree and may repair common omissions, so this is a practical formatting aid rather than a strict conformance validator. It does not evaluate scripts or fetch linked resources. Verify document semantics, accessibility attributes, and browser behavior in your own test environment before publishing." />
+</ToolLayout>

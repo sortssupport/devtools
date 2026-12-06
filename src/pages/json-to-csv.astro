@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import JsonCsvConverter from '../components/JsonCsvConverter';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'JSON to CSV Converter | DevTools';
+const description = 'Convert arrays of JSON objects to CSV or parse CSV as JSON in your browser. Choose comma, semicolon, or tab separators.';
+const url = 'https://devtools.sortstooltech.com/json-to-csv';
+const faq = [
+  { question: 'What JSON input shape is supported?', answer: 'JSON to CSV expects an array of objects; nested object properties are flattened into dot-separated column names.' },
+  { question: 'Can CSV be converted to JSON?', answer: 'Yes. Select CSV to JSON to parse a header row and generate an array of row objects locally.' },
+  { question: 'Which delimiters can I choose?', answer: 'The converter supports comma, semicolon, and tab delimiters for common spreadsheet and regional CSV formats.' },
+  { question: 'Can I download the result?', answer: 'Yes. After a successful conversion, download the generated CSV or JSON file directly from the browser.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>JSON to CSV &amp; CSV to JSON Converter</h1>
+  <p class="muted">Flatten arrays of JSON records to CSV, or parse delimited rows back to JSON.</p>
+  <p class="privacy-note">Runs locally in your browser — nothing is uploaded.</p>
+  <JsonCsvConverter client:load />
+  <ToolGuide title="the JSON and CSV converter" description={description} faq={faq} guide="For a JSON export, use an array of similarly shaped records such as a list of users or inventory items. Nested object keys become dot-separated columns; arrays are retained as JSON text in one cell so no values disappear silently. When converting CSV, the first row is treated as column headings and Papa Parse handles quoted fields and embedded delimiters. Check the selected separator, headers, empty cells, and leading zeros before importing the result into a spreadsheet or database." />
+</ToolLayout>

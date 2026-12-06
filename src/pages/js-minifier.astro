@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CodeFormatter from '../components/CodeFormatter';
+import ToolGuide from '../components/ToolGuide.astro';
+const title = 'JavaScript Minifier & Formatter | DevTools';
+const description = 'Minify JavaScript in your browser and measure byte savings, or beautify compact source code without an upload.';
+const url = 'https://devtools.sortstooltech.com/js-minifier';
+const faq = [
+  { question: 'Does JavaScript minification compress behavior?', answer: 'No. Compression and mangling are disabled; the tool removes formatting and comments while preserving identifiers and avoiding optimization transforms.' },
+  { question: 'How are byte savings measured?', answer: 'The page compares UTF-8 byte size before and after minification; network compression such as gzip is not included.' },
+  { question: 'Can I beautify minified JavaScript?', answer: 'Yes. Beautify formats JavaScript with two- or four-space indentation for easier inspection.' },
+  { question: 'Is JavaScript processed remotely?', answer: 'No. Terser runs in the browser bundle and your source is not sent to a server.' },
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>JavaScript Minifier &amp; Beautifier</h1>
+  <p class="muted">Minify without mangling identifiers, measure bytes saved, or beautify source.</p>
+  <p class="privacy-note">Runs locally in your browser — nothing is uploaded.</p>
+  <CodeFormatter language="javascript" client:load />
+  <ToolGuide title="the JavaScript minifier and formatter" description={description} faq={faq} guide="Paste a JavaScript source file or snippet and choose Beautify to review its structure. Minify invokes a JavaScript parser with compression and identifier mangling disabled, which removes comments and formatting while avoiding optimizer transformations. This is a convenience for development, not a replacement for a tested bundler pipeline. Compare the output, run your project's lint and test commands, and preserve source maps and license comments as required by your release process." />
+</ToolLayout>
