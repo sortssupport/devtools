@@ -14,7 +14,7 @@
 npm install -D wrangler
 npx wrangler login
 npm run build
-npx wrangler pages deploy dist --project-name parserdevtools
+npx wrangler pages deploy dist --project-name sortsdevtools
 ```
 
 ## 2. Attach custom domain

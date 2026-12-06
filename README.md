@@ -47,7 +47,7 @@ Additional static pages: `/about`, `/privacy-policy`, `/terms`, and `/contact`.
 ## Project Structure
 
 ```text
-parserdevtools/
+sortsdevtools/
 ├── public/
 │   ├── ads.txt                 # AdSense publisher declaration
 │   └── favicon.svg
@@ -156,7 +156,7 @@ Copy `.env.example` to `.env` for local configuration, or set these in your host
 ```powershell
 npx wrangler login
 npm run build
-npx wrangler pages deploy dist --project-name parserdevtools
+npx wrangler pages deploy dist --project-name sortsdevtools
 ```
 
-For custom domain setup, Search Console/Bing sitemap submission (`sitemap-index.xml`), analytics verification, and AdSense approval steps, see [POST_DEPLOYMENT.md](file:///c:/parserdevtools/POST_DEPLOYMENT.md).
+For custom domain setup, Search Console/Bing sitemap submission (`sitemap-index.xml`), analytics verification, and AdSense approval steps, see [POST_DEPLOYMENT.md](POST_DEPLOYMENT.md).
