@@ -52,22 +52,34 @@ const tools = [
   </script>
 </head>
 <body>
-  <header style="height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;background:var(--panel);z-index:20">
-    <a href="/" style="display:inline-flex;align-items:center;text-decoration:none">
-      <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack — Every Developer Tool. One Workspace." style="height:36px;width:auto;display:block;border-radius:6px;background:#fff;padding:2px 6px" />
-    </a>
+  <header id="site-header" class="site-header">
+    <div style="display:flex;align-items:center;gap:24px">
+      <a href="/" class="brand-logo">
+        <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack — Every Developer Tool. One Workspace." style="height:52px;width:auto;display:block;border-radius:6px;background:#fff;padding:2px 6px" />
+      </a>
+      <nav class="nav-links-desktop" aria-label="Primary">
+        <a href="/" class={`nav-link ${url === 'https://parserdevtools.com' ? 'nav-link-active' : ''}`}>All Tools</a>
+        <a href="/json-formatter" class={`nav-link ${url.endsWith('/json-formatter') ? 'nav-link-active' : ''}`}>JSON</a>
+        <a href="/jwt-decoder" class={`nav-link ${url.endsWith('/jwt-decoder') ? 'nav-link-active' : ''}`}>JWT</a>
+        <a href="/regex-tester" class={`nav-link ${url.endsWith('/regex-tester') ? 'nav-link-active' : ''}`}>Regex</a>
+        <a href="/cron-expression-generator" class={`nav-link ${url.endsWith('/cron-expression-generator') ? 'nav-link-active' : ''}`}>Cron</a>
+      </nav>
+    </div>
     <div style="display:flex;align-items:center;gap:8px">
-      <button id="search-trigger" class="btn" style="color:var(--muted);min-width:190px;justify-content:space-between" title="Search tools (Ctrl/Cmd+K)">
-        <span>Search tools…</span>
+      <button id="search-trigger" class="btn" style="color:var(--muted);min-width:210px;height:36px;justify-content:space-between" title="Search tools (Ctrl/Cmd+K)">
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search tools…</span>
+        </span>
         <kbd class="code" style="font-size:11px;padding:1px 5px;border-radius:4px;border:1px solid var(--line);background:var(--bg-subtle)">⌘K</kbd>
       </button>
-      <button id="theme-toggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark theme" style="width:32px;padding:0">◐</button>
-      <button id="menu-toggle" class="btn mobile-menu-button" aria-label="Open tool menu" style="width:32px;padding:0">☰</button>
+      <button id="theme-toggle" class="btn" aria-label="Toggle theme" title="Toggle light/dark theme" style="width:36px;height:36px;padding:0">◐</button>
+      <button id="menu-toggle" class="btn mobile-menu-button" aria-label="Open tool menu" style="width:36px;height:36px;padding:0">☰</button>
     </div>
   </header>
 
   <div style="display:grid;grid-template-columns:220px minmax(0,1fr)">
-    <aside class="desktop-sidebar" style="border-right:1px solid var(--line);padding:16px 12px;min-height:calc(100vh - 56px);position:sticky;top:56px;height:calc(100vh - 56px);background:var(--bg)">
+    <aside class="desktop-sidebar" style="border-right:1px solid var(--line);padding:16px 12px;min-height:calc(100vh - 72px);position:sticky;top:0;height:100vh;background:var(--bg)">
       <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:4px 10px 8px">Tools</div>
       <nav style="display:grid;gap:2px">
         {tools.map(([name, path]) => (
@@ -80,11 +92,52 @@ const tools = [
       <AdSlot slot="top-banner" />
       <div style="height:16px"></div>
       <slot />
-      <footer style="border-top:1px solid var(--line);margin-top:48px;padding:20px 0;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:20px">
-        <a href="/about" style="text-decoration:none">About</a>
-        <a href="/privacy-policy" style="text-decoration:none">Privacy Policy</a>
-        <a href="/terms" style="text-decoration:none">Terms</a>
-        <a href="/contact" style="text-decoration:none">Contact</a>
+      <AdSlot slot="above-footer" />
+      <footer class="site-footer">
+        <div class="footer-wave-wrap" aria-hidden="true">
+          <div class="footer-wave footer-wave-back">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="currentColor" d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,60 L0,60 Z"/></svg>
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="currentColor" d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,60 L0,60 Z"/></svg>
+          </div>
+          <div class="footer-wave footer-wave-front">
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="currentColor" d="M0,36 C240,6 420,58 600,32 C780,6 960,58 1200,36 L1200,60 L0,60 Z"/></svg>
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="currentColor" d="M0,36 C240,6 420,58 600,32 C780,6 960,58 1200,36 L1200,60 L0,60 Z"/></svg>
+          </div>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand-logo footer-float-logo" style="margin-bottom:10px">
+              <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack" style="height:40px;width:auto;display:block;border-radius:5px;background:#fff;padding:2px 6px" />
+            </a>
+            <p class="muted" style="font-size:13px;line-height:1.6;margin:0 0 10px;max-width:300px">
+              Fast, browser-local developer utilities. Your JSON, JWTs, regexes, and keys never leave this tab.
+            </p>
+            <div class="muted" style="font-size:12px">© {new Date().getFullYear()} SORTS ToolStack. All rights reserved.</div>
+          </div>
+          <div class="footer-col">
+            <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">Developer Tools</div>
+            {tools.map(([name, path]) => (
+              <a href={path} class="footer-link">{name}</a>
+            ))}
+          </div>
+          <div class="footer-col">
+            <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">Resources & Legal</div>
+            <a href="/about" class="footer-link">About</a>
+            <a href="/contact" class="footer-link">Contact</a>
+            <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+            <a href="/terms" class="footer-link">Terms of Service</a>
+          </div>
+        </div>
+        <div class="footer-marquee" aria-hidden="true">
+          <div class="footer-marquee-track">
+            {[...tools, ['100% Client-Side', '/'], ['Zero Uploads', '/'], ...tools, ['100% Client-Side', '/'], ['Zero Uploads', '/']].map(([label]) => (
+              <span class="footer-marquee-item">
+                <span class="footer-gem"></span>
+                <span>{label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </footer>
     </main>
   </div>
@@ -137,6 +190,10 @@ const tools = [
     document.getElementById('menu-toggle')?.addEventListener('click', () => {
       document.body.classList.toggle('drawer-open');
     });
+    const header = document.getElementById('site-header');
+    const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   </script>
 </body>
 </html>
