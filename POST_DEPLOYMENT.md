@@ -14,7 +14,7 @@
 npm install -D wrangler
 npx wrangler login
 npm run build
-npx wrangler pages deploy dist --project-name sortsdevtools
+npx wrangler pages deploy dist --project-name srotstoolstack
 ```
 
 ## 2. Attach custom domain
