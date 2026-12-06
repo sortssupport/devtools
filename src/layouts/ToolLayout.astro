@@ -53,9 +53,8 @@ const tools = [
 </head>
 <body>
   <header style="height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;background:var(--panel);z-index:20">
-    <a href="/" style="display:inline-flex;align-items:center;gap:8px;font-weight:650;text-decoration:none;font-size:15px;letter-spacing:-0.01em">
-      <span class="code" style="font-size:12px;padding:3px 6px;border-radius:5px;border:1px solid var(--line);background:var(--bg-subtle);color:var(--muted)">&lt;/&gt;</span>
-      <span>ParserDevTools</span>
+    <a href="/" style="display:inline-flex;align-items:center;text-decoration:none">
+      <img src="/sorts-toolstack-logo.jpg" alt="SORTS ToolStack — Every Developer Tool. One Workspace." style="height:36px;width:auto;display:block;border-radius:6px;background:#fff;padding:2px 6px" />
     </a>
     <div style="display:flex;align-items:center;gap:8px">
       <button id="search-trigger" class="btn" style="color:var(--muted);min-width:190px;justify-content:space-between" title="Search tools (Ctrl/Cmd+K)">
@@ -77,7 +76,7 @@ const tools = [
       </nav>
     </aside>
 
-    <main style="min-width:0;padding:28px 36px;max-width:1120px">
+    <main style="min-width:0;padding:28px 36px;max-width:1240px">
       <AdSlot slot="top-banner" />
       <div style="height:16px"></div>
       <slot />
