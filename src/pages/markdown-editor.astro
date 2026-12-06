@@ -2,6 +2,7 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import MarkdownEditor from '../components/MarkdownEditor';
 import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
 const title = 'Markdown Editor & Preview | DevTools';
 const description = 'Write Markdown with a live sanitized HTML preview, word and character counts, and local Markdown or HTML export.';
 const url = 'https://devtools.sortstooltech.com/markdown-editor';
@@ -17,5 +18,6 @@ const faq = [
   <p class="muted">Edit Markdown, inspect a sanitized live preview, and export locally.</p>
   <p class="privacy-note">Your draft stays in this browser tab.</p>
   <MarkdownEditor client:load />
+  <AdSlot position="below-tool" />
   <ToolGuide title="the Markdown editor and preview" description={description} faq={faq} guide="Write headings, lists, links, code fences, and emphasis in the source pane while checking the rendered preview beside it. The preview passes generated HTML through DOMPurify in the browser before inserting it, which helps remove active markup from user-authored content. The .html export contains that sanitized preview, while .md preserves the source text. Word count treats whitespace-separated tokens as words, so it is a useful estimate rather than a language-aware editorial count." />
 </ToolLayout>

@@ -2,6 +2,7 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import CodeFormatter from '../components/CodeFormatter';
 import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
 const title = 'CSS Minifier & Formatter | DevTools';
 const description = 'Minify CSS, view exact byte-size savings, or beautify compact stylesheets locally in your browser.';
 const url = 'https://devtools.sortstooltech.com/css-minifier';
@@ -17,5 +18,6 @@ const faq = [
   <p class="muted">Compress CSS with a byte-savings estimate or restore readable formatting.</p>
   <p class="privacy-note">Runs locally in your browser — nothing is uploaded.</p>
   <CodeFormatter language="css" client:load />
+  <AdSlot position="below-tool" />
   <ToolGuide title="the CSS minifier and formatter" description={description} faq={faq} guide="Use Beautify to inspect selectors, declarations, and nesting in a compact stylesheet. Use Minify for a quick estimate before moving styles to a production pipeline. The byte comparison measures UTF-8 source text, not gzip or Brotli transfer size, and does not include network or caching effects. This lightweight minifier removes block comments and collapses common CSS punctuation whitespace; review custom syntax and preserve license notices before distributing transformed CSS." />
 </ToolLayout>

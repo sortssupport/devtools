@@ -2,6 +2,7 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import XmlFormatter from '../components/XmlFormatter';
 import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
 const title = 'XML Formatter & Validator | DevTools';
 const description = 'Format, indent, minify, and validate XML in your browser. The XML formatter never uploads your documents.';
 const url = 'https://devtools.sortstooltech.com/xml-formatter';
@@ -17,5 +18,6 @@ const faq = [
   <p class="muted">Format, minify, and validate well-formed XML locally.</p>
   <p class="privacy-note">Runs in your browser — nothing is uploaded.</p>
   <XmlFormatter client:load />
+  <AdSlot position="below-tool" />
   <ToolGuide title="the XML formatter and validator" description={description} faq={faq} guide="For example, paste a compact XML configuration with nested elements, select two or four spaces, then format it to inspect the hierarchy. Use Validate XML before sharing a document with an API or parser. Minification removes inter-element whitespace, but avoid using it when whitespace text nodes are meaningful to the consuming application. This tool checks XML well-formedness, not a document's conformance to a particular DTD or XSD." />
 </ToolLayout>

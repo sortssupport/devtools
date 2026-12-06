@@ -2,6 +2,7 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import SqlFormatterTool from '../components/SqlFormatterTool';
 import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
 const title = 'SQL Formatter & Beautifier | DevTools';
 const description = 'Format SQL queries for standard SQL, PostgreSQL, MySQL, or SQLite. Adjust keyword casing locally in your browser.';
 const url = 'https://devtools.sortstooltech.com/sql-formatter';
@@ -17,5 +18,6 @@ const faq = [
   <p class="muted">Format SQL for common database dialects and choose keyword casing.</p>
   <p class="privacy-note">Queries stay in your browser — no database or server connection.</p>
   <SqlFormatterTool client:load />
+  <AdSlot position="below-tool" />
   <ToolGuide title="the SQL formatter" description={description} faq={faq} guide="Choose the dialect that matches the target database, paste a query, and format it before reviewing joins, filters, and nested expressions. Keyword capitalization can improve readability in code reviews, while the selected dialect guides functions and syntax layout. Formatting is lexical only: it does not parse a schema, check permissions, verify query plans, or execute statements. Always test data-changing SQL in a controlled environment and use transactions or backups where appropriate." />
 </ToolLayout>

@@ -2,6 +2,7 @@
 import ToolLayout from '../layouts/ToolLayout.astro';
 import YamlJsonConverter from '../components/YamlJsonConverter';
 import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
 const title = 'YAML to JSON Converter | DevTools';
 const description = 'Convert YAML to JSON or JSON to YAML locally. See parser syntax errors without sending configuration to a server.';
 const url = 'https://devtools.sortstooltech.com/yaml-to-json';
@@ -17,5 +18,6 @@ const faq = [
   <p class="muted">Convert configuration data in either direction and inspect local parser errors.</p>
   <p class="privacy-note">Configuration stays in your browser — nothing is uploaded.</p>
   <YamlJsonConverter client:load />
+  <AdSlot position="below-tool" />
   <ToolGuide title="the YAML and JSON converter" description={description} faq={faq} guide="Paste YAML and select YAML to JSON to inspect the parsed structure, or provide valid JSON and select JSON to YAML to create a readable configuration draft. YAML indentation is significant, so check spaces around nested mappings and sequence items when parsing fails. Conversion preserves data values where possible but not comments, anchors, quoting style, or original whitespace. Review environment-specific types and quoting before replacing a deployment configuration file." />
 </ToolLayout>

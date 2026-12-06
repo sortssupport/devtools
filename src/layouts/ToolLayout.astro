@@ -31,6 +31,7 @@ const tools = groups.flatMap((group) => group.tools);
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="application-name" content="DevTools" />
+  {adsense && <meta name="google-adsense-account" content={adsense} />}
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DevTools by SortsToolTech" />
@@ -41,7 +42,6 @@ const tools = groups.flatMap((group) => group.tools);
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   {adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`} crossorigin="anonymous"></script>}
-  {adsense && <script is:inline define:vars={{ adsense }}>{`(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:adsense,enable_page_level_ads:true});`}</script>}
   {ga4 && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script><script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}',{send_page_view:true});`}></script></>}
   {cf && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cf })}></script>}
   <SeoSchema title={title} description={description} url={url} faq={faq} />
@@ -95,10 +95,9 @@ const tools = groups.flatMap((group) => group.tools);
     </aside>
 
     <main style="min-width:0;padding:28px 36px;max-width:1240px">
-      <AdSlot slot="top-banner" />
+      {!['/privacy-policy','/terms','/about','/contact'].includes(Astro.url.pathname.replace(/\/$/, '') || '/') && <AdSlot position="top-banner" />}
       <div style="height:16px"></div>
       <slot />
-      <AdSlot slot="above-footer" />
       <footer class="site-footer">
         <div class="footer-wave-wrap" aria-hidden="true">
           <div class="footer-wave footer-wave-back">
