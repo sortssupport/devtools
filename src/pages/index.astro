@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+const title='ParserDevTools — Free Local Developer Tools';
+const description='A private, browser-local Swiss-army knife for JSON, JWT, regex, cron, encoding and hashing tools.';
+const url='https://parserdevtools.com';
+const tools=[
+ {title:'JSON Formatter',href:'/json-formatter',desc:'Format, validate, beautify and minify JSON.'},
+ {title:'JSON Diff',href:'/json-diff',desc:'Compare JSON payloads and highlight differences.'},
+ {title:'JSON to TypeScript',href:'/json-to-typescript',desc:'Infer interfaces and SQL table definitions.'},
+ {title:'JWT Decoder',href:'/jwt-decoder',desc:'Decode JWT claims and check expiry locally.'},
+ {title:'Regex Tester',href:'/regex-tester',desc:'Test patterns, flags and capture groups live.'},
+ {title:'Cron Generator',href:'/cron-expression-generator',desc:'Build cron schedules and preview next runs.'},
+ {title:'Base64 & Hash',href:'/base64-hash-encoder',desc:'Encode text, generate hashes and UUIDs.'}
+];
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={[]}>
+ <section>
+  <h1 style="font-size:42px;letter-spacing:-.04em;margin-bottom:8px">Developer utilities that stay in your browser.</h1>
+  <p class="muted" style="font-size:18px;max-width:760px">Format JSON, inspect JWT claims, test regular expressions, build cron expressions and convert developer data instantly—without uploads.</p>
+  <div style="margin:18px 0;padding:12px;border:1px solid #14532d;border-radius:10px">🔒 <b>100% Client-Side Execution — Your JSON, JWTs, and secrets never leave your browser.</b></div>
+ </section>
+ <section aria-label="Developer tools">
+  <h2>All tools</h2>
+  <div class="tool-grid">
+   {tools.map(tool=><a href={tool.href} class="panel" style="padding:18px;text-decoration:none;color:inherit"><h3 style="margin:0 0 8px;color:var(--accent)">{tool.title}</h3><p class="muted" style="margin:0">{tool.desc}</p></a>)}
+  </div>
+ </section>
+ <section class="panel" style="margin-top:24px;padding:24px"><h2>Privacy by design</h2><p style="line-height:1.8">ParserDevTools is statically generated and deploys as portable assets to a CDN edge. Parsing, comparison, encoding, hashing and scheduling calculations run with JavaScript and native browser APIs. The application does not maintain an account, database or server-side upload endpoint.</p></section>
+</ToolLayout>

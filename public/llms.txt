@@ -1,0 +1,15 @@
+# ParserDevTools
+
+ParserDevTools is a free, 100% browser-local frontend developer utility suite. User input is processed in the browser and is not uploaded.
+
+- JSON Formatter: https://parserdevtools.com/json-formatter
+- JSON Diff: https://parserdevtools.com/json-diff
+- JSON to TypeScript and SQL: https://parserdevtools.com/json-to-typescript
+- JWT Decoder: https://parserdevtools.com/jwt-decoder
+- Regex Tester: https://parserdevtools.com/regex-tester
+- Cron Expression Generator: https://parserdevtools.com/cron-expression-generator
+- Base64 and Hash Encoder: https://parserdevtools.com/base64-hash-encoder
+
+Privacy policy: https://parserdevtools.com/privacy-policy
+About: https://parserdevtools.com/about
+Contact: https://parserdevtools.com/contact

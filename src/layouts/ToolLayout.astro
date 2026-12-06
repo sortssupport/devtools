@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import SeoSchema from '../components/SeoSchema.astro';
+import AdSlot from '../components/AdSlot.astro';
+interface Props { title:string; description:string; canonical:string; url:string; faq?:{question:string;answer:string}[] }
+const { title, description, canonical, url, faq=[] }=Astro.props;
+const adsense=import.meta.env.PUBLIC_ADSENSE_CLIENT_ID;
+const ga4=import.meta.env.PUBLIC_GA4_ID;
+const cf=import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const tools=[['JSON Formatter','/json-formatter'],['JSON Diff','/json-diff'],['JSON to TypeScript','/json-to-typescript'],['JWT Decoder','/jwt-decoder'],['Regex Tester','/regex-tester'],['Cron Generator','/cron-expression-generator'],['Base64 & Hash','/base64-hash-encoder']];
+---
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+  <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+  <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/>
+  {adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`} crossorigin="anonymous"></script>}
+  {adsense && <script is:inline>{`(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:'${adsense}',enable_page_level_ads:true});`}</script>}
+  {ga4 && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script><script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}',{send_page_view:true});`}></script></>}
+  {cf && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:cf})}></script>}
+  <SeoSchema title={title} description={description} url={url} faq={faq}/>
+</head>
+<body>
+  <header style="height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;position:sticky;top:0;background:var(--panel);z-index:20">
+    <a href="/" style="font-weight:800;text-decoration:none;color:var(--accent);font-size:19px">&lt;/&gt; ParserDevTools</a>
+    <button id="search-trigger" style="margin-left:auto;margin-right:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px" title="Search tools (Ctrl/Cmd+K)">Search tools <span class="code">⌘K</span></button>
+    <button id="theme-toggle" aria-label="Toggle theme" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:8px">◐</button>
+  </header>
+  <div style="display:grid;grid-template-columns:230px minmax(0,1fr)"><aside class="desktop-sidebar" style="border-right:1px solid var(--line);padding:16px;min-height:calc(100vh - 64px);position:sticky;top:64px;height:calc(100vh - 64px)">
+    <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:8px">Developer Tools</div>
+    {tools.map(([name,path]) => <a href={path} style={`display:block;padding:9px 10px;border-radius:7px;text-decoration:none;color:${url.endsWith(path)?'var(--accent)':'inherit'}`}>{name}</a>)}
+  </aside><main style="min-width:0;padding:28px 32px"><AdSlot slot="top-banner"/><div style="height:12px"></div><slot/><footer style="border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:18px"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></main></div>
+  <div id="search-modal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;padding:15vh 20px"><div class="panel" style="max-width:620px;margin:auto;padding:16px"><input id="tool-search" placeholder="Search tools..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"/><div id="search-results" style="padding-top:10px"></div></div></div>
+  <script is:inline>{`
+    const root=document.documentElement; const saved=localStorage.getItem('theme'); if(saved==='light')root.classList.replace('dark','light');
+    document.getElementById('theme-toggle')?.addEventListener('click',()=>{root.classList.toggle('light');root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('light')?'light':'dark')});
+    const modal=document.getElementById('search-modal'),input=document.getElementById('tool-search'),results=document.getElementById('search-results');
+    const open=()=>{modal.hidden=false;input.focus()},close=()=>modal.hidden=true;
+    document.getElementById('search-trigger')?.addEventListener('click',open); modal?.addEventListener('click',e=>{if(e.target===modal)close()});
+    document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape')close()});
+    const data=${JSON.stringify(tools)}; const render=q=>{q=q.toLowerCase();const matches=data.filter(x=>x[0].toLowerCase().includes(q));results.innerHTML=matches.map(x=>`<a href="${x[1]}" style="display:block;padding:10px;text-decoration:none;color:inherit">${x[0]}</a>`).join('')};
+    input?.addEventListener('input',()=>render(input.value)); render('');
+  `}</script>
+</body>
+</html>

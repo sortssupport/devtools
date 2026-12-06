@@ -1,0 +1,16 @@
+---
+interface Props { title:string; description:string; faq:{question:string;answer:string}[] }
+const { title, description, faq } = Astro.props;
+---
+<article class="panel" style="margin-top:24px;padding:28px">
+  <h2 style="font-size:24px;margin-top:0">How to use {title}</h2>
+  <ol style="line-height:1.8"><li>Enter or paste the source data in the input area.</li><li>Choose the available formatting or validation option.</li><li>Review the local result, then copy or download your output.</li></ol>
+  <h3>Why client-side processing protects your data</h3>
+  <p style="line-height:1.75">{description} All calculations happen in this browser tab using JavaScript and browser-native APIs. ParserDevTools does not receive, store, or transmit your JSON, JWT, credentials, regex patterns, cron schedules, or generated hashes.</p>
+  <h3>Practical examples and common syntax errors</h3>
+  <p style="line-height:1.75">Use complete, valid source values and inspect the first reported error location. For JSON, check missing quotes, trailing commas, and mismatched brackets. For JWTs, expect exactly three dot-separated Base64URL segments. Regular expressions need compatible flags, while cron fields must use the five-field Unix format. If a result is unexpected, load a sample preset and compare the source formatting.</p>
+  <p style="line-height:1.75">This utility is useful for debugging API payloads, validating configuration, converting schema formats, checking token timing, preparing scheduled tasks, and transforming text during development. Because processing is instant and private, it is also suitable for working with sensitive staging data on a managed device.</p>
+  <p style="line-height:1.75">For reliable results, keep source values current and test edge cases. Human-readable output is intended as an aid, but developers should verify security-sensitive conclusions, especially JWT signatures and expiry rules. Cron libraries can differ in timezone or special-character support, so confirm schedules in the target runtime.</p>
+  <h3>Frequently asked questions</h3>
+  {faq.map(item => <section><h4>{item.question}</h4><p style="line-height:1.75">{item.answer}</p></section>)}
+</article>
