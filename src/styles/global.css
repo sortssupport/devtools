@@ -21,3 +21,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 .tool-shell { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:1.25rem; }
 @media(max-width:1100px){.tool-shell{grid-template-columns:1fr}.tool-sidebar-ad{display:none}}
 @media(max-width:760px){.desktop-sidebar{display:none}.tool-grid{grid-template-columns:1fr}}
+html,body{max-width:100%;overflow-x:hidden}
+pre,textarea{max-width:100%;overflow-wrap:anywhere}
+.mobile-menu-button{display:none}
+@media(max-width:767px){
+  .desktop-sidebar{display:none!important}
+  body.drawer-open .desktop-sidebar{display:block!important;position:fixed!important;left:0;top:64px;bottom:0;width:min(280px,85vw);height:auto!important;z-index:40;background:var(--panel);box-shadow:12px 0 30px rgba(0,0,0,.35)}
+  body.drawer-open:after{content:"";position:fixed;inset:64px 0 0 280px;background:rgba(0,0,0,.45);z-index:30}
+  .mobile-menu-button{display:inline-block}
+  #search-trigger{display:none}
+  main{padding:18px 14px!important}
+}

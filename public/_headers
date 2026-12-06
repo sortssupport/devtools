@@ -1,3 +1,6 @@
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff

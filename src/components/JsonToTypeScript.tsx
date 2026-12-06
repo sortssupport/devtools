@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Copy } from 'lucide-react';
+import CopyButton from './CopyButton';
 import { track } from './analytics';
 
 function infer(value: any, name = 'Root'): string {
@@ -16,19 +16,22 @@ function infer(value: any, name = 'Root'): string {
 }
 
 export default function JsonToTypeScript() {
-  const [input,setInput] = useState('{"id":1,"name":"Ada","roles":["admin"],"active":true}');
-  const [table,setTable] = useState('users');
+  const sample = '{"id":1,"name":"Ada","roles":["admin"],"active":true}';
+  const [input, setInput] = useState(sample);
+  const [table, setTable] = useState('users');
   const out = useMemo(() => {
     try {
-      const v=JSON.parse(input); const ts=infer(v,'Root'); const obj=Array.isArray(v)?v[0]:v;
-      const sql=obj&&typeof obj==='object' ? `CREATE TABLE ${table.replace(/[^a-zA-Z0-9_]/g,'_')} (\n${Object.entries(obj).map(([k,v]) => `  ${k.replace(/[^a-zA-Z0-9_]/g,'_')} ${typeof v==='number'?'INTEGER':typeof v==='boolean'?'BOOLEAN':Array.isArray(v)||typeof v==='object'?'TEXT':'VARCHAR(255)'}`).join(',\n')}\n);` : 'SELECT * FROM '+table+';';
-      return {ts,sql,error:''};
-    } catch(e:any) { return {ts:'',sql:'',error:e.message}; }
-  },[input,table]);
-  const copy=async(t:string)=>{await navigator.clipboard.writeText(t);track('copy_output',{tool:'json_to_typescript'})};
-  return <div className="panel" style={{padding:16}}>
-    <input value={table} onChange={e=>setTable(e.target.value)} style={{marginBottom:12,padding:8,border:'1px solid var(--line)',borderRadius:8,background:'var(--panel)',color:'inherit'}}/>
-    <textarea className="code" value={input} onChange={e=>setInput(e.target.value)} style={{width:'100%',minHeight:180,padding:12,background:'#090d14',color:'#e5e7eb',border:'1px solid var(--line)',borderRadius:8}}/>
-    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginTop:12}}>{out.error?<p style={{color:'#fb7185'}}>{out.error}</p>:<><section><h3>TypeScript <button onClick={()=>copy(out.ts)}><Copy size={14}/></button></h3><pre className="code">{out.ts}</pre></section><section><h3>SQL <button onClick={()=>copy(out.sql)}><Copy size={14}/></button></h3><pre className="code">{out.sql}</pre></section></>}</div>
+      const v = JSON.parse(input);
+      const ts = infer(v, 'Root');
+      const obj = Array.isArray(v) ? v[0] : v;
+      const sql = obj && typeof obj === 'object' ? `CREATE TABLE ${table.replace(/[^a-zA-Z0-9_]/g, '_')} (\n${Object.entries(obj).map(([k, v]) => `  ${k.replace(/[^a-zA-Z0-9_]/g, '_')} ${typeof v === 'number' ? 'INTEGER' : typeof v === 'boolean' ? 'BOOLEAN' : Array.isArray(v) || typeof v === 'object' ? 'TEXT' : 'VARCHAR(255)'}`).join(',\n')}\n);` : 'SELECT * FROM ' + table + ';';
+      return { ts, sql, error: '' };
+    } catch (e: any) { return { ts: '', sql: '', error: e.message }; }
+  }, [input, table]);
+  return <div className="panel" style={{ padding: 16 }}>
+    <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}><button onClick={() => setInput(sample)}>Load Sample</button><button onClick={() => setInput('')}>Clear</button></div>
+    <input value={table} onChange={e => setTable(e.target.value)} style={{ marginBottom: 12, padding: 8, border: '1px solid var(--line)', borderRadius: 8, background: 'var(--panel)', color: 'inherit', maxWidth: '100%' }} />
+    <textarea className="code" value={input} onChange={e => setInput(e.target.value)} style={{ width: '100%', maxWidth: '100%', minHeight: 180, padding: 12, background: '#090d14', color: '#e5e7eb', border: '1px solid var(--line)', borderRadius: 8 }} />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 12, marginTop: 12 }}>{out.error ? <p style={{ color: '#fb7185' }}>{out.error}</p> : <><section><h3>TypeScript <CopyButton text={out.ts} onCopy={() => track('copy_output', { tool: 'json_to_typescript' })} /></h3><pre className="code" style={{ maxWidth: '100%' }}>{out.ts}</pre></section><section><h3>SQL <CopyButton text={out.sql} onCopy={() => track('copy_output', { tool: 'json_to_typescript' })} /></h3><pre className="code" style={{ maxWidth: '100%' }}>{out.sql}</pre></section></>}</div>
   </div>;
 }

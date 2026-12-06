@@ -26,7 +26,8 @@ export default function CronGenerator() {
   const selects=(label:string,value:string,set:(v:string)=>void,opts:string[])=> <label style={{display:'grid',gap:6}}>{label}<select value={value} onChange={e=>{set(e.target.value);track('tool_used',{tool:'cron_generator'})}} style={{padding:10,border:'1px solid var(--line)',borderRadius:8,background:'var(--panel)',color:'inherit'}}>{opts.map(o=><option key={o} value={o}>{o}</option>)}</select></label>;
 
   return <div className="panel" style={{padding:16}}>
-    <div style={{display:'grid',gridTemplateColumns:'repeat(5,minmax(110px,1fr))',gap:10}}>
+    <div style={{display:'flex',gap:8,marginBottom:12,flexWrap:'wrap'}}><button onClick={()=>{setMinute('*/5');setHour('*');setDay('*');setMonth('*');setWeek('*')}}>Load Sample</button><button onClick={()=>{setMinute('*');setHour('*');setDay('*');setMonth('*');setWeek('*')}}>Clear</button></div>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(110px,1fr))',gap:10}}>
       {selects('Minute',minute,setMinute,['*','*/5','*/15','0','15','30','45'])}
       {selects('Hour',hour,setHour,['*','*/2','0','6','12','18'])}
       {selects('Day',day,setDay,['*','1','15','L'])}

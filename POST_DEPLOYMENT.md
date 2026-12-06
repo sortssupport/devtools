@@ -23,7 +23,7 @@ npx wrangler pages deploy dist --project-name parserdevtools
 2. In Cloudflare Pages > Custom domains, add the domain.
 3. Update DNS nameservers or CNAME records exactly as Cloudflare instructs.
 4. Confirm Universal SSL is active and force HTTPS.
-5. Replace `example.com` references in canonical metadata if deploying under a different production domain.
+5. Confirm canonical metadata resolves to `https://parserdevtools.com` in the production custom-domain configuration.
 
 ## 3. Configure IDs
 

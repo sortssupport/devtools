@@ -3,7 +3,7 @@ import { track } from './analytics';
 
 export default function RegexTester() {
   const [pattern,setPattern]=useState('[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}');
-  const [text,setText]=useState('Contact ada@example.com or help@parserdevtools.com');
+  const [text,setText]=useState('Contact ada@parserdevtools.com or help@parserdevtools.com');
   const [flags,setFlags]=useState('gi');
   const presets=[
     ['Email','[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}','gi'],
@@ -24,6 +24,10 @@ export default function RegexTester() {
   },[pattern,text,flags]);
 
   return <div className="panel" style={{padding:16}}>
+    <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>
+      <button onClick={()=>{setPattern('[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}');setText('Contact ada@parserdevtools.com or help@parserdevtools.com');setFlags('gi')}}>Load Sample</button>
+      <button onClick={()=>{setPattern('');setText('')}}>Clear</button>
+    </div>
     <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:12}}>
       {presets.map(([name,presetPattern,presetFlags])=> <button key={name} onClick={()=>{setPattern(presetPattern);setFlags(presetFlags);track('tool_used',{tool:'regex_tester',action:name})}}>{name}</button>)}
       {['g','i','m','s'].map(flag=> <label key={flag}><input type="checkbox" checked={flags.includes(flag)} onChange={e=>setFlags(e.target.checked?flags+flag:[...flags].filter(x=>x!==flag).join(''))}/> {flag}</label>)}

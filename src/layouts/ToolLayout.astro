@@ -25,7 +25,8 @@ const tools=[['JSON Formatter','/json-formatter'],['JSON Diff','/json-diff'],['J
 <body>
   <header style="height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;position:sticky;top:0;background:var(--panel);z-index:20">
     <a href="/" style="font-weight:800;text-decoration:none;color:var(--accent);font-size:19px">&lt;/&gt; ParserDevTools</a>
-    <button id="search-trigger" style="margin-left:auto;margin-right:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px" title="Search tools (Ctrl/Cmd+K)">Search tools <span class="code">⌘K</span></button>
+    <button id="menu-toggle" class="mobile-menu-button" aria-label="Open tool menu" style="margin-left:auto;margin-right:8px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:8px">☰</button>
+    <button id="search-trigger" style="margin-right:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:8px 12px" title="Search tools (Ctrl/Cmd+K)">Search tools <span class="code">⌘K</span></button>
     <button id="theme-toggle" aria-label="Toggle theme" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:8px">◐</button>
   </header>
   <div style="display:grid;grid-template-columns:230px minmax(0,1fr)"><aside class="desktop-sidebar" style="border-right:1px solid var(--line);padding:16px;min-height:calc(100vh - 64px);position:sticky;top:64px;height:calc(100vh - 64px)">
@@ -42,6 +43,7 @@ const tools=[['JSON Formatter','/json-formatter'],['JSON Diff','/json-diff'],['J
     document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape')close()});
     const data=${JSON.stringify(tools)}; const render=q=>{q=q.toLowerCase();const matches=data.filter(x=>x[0].toLowerCase().includes(q));results.innerHTML=matches.map(x=>`<a href="${x[1]}" style="display:block;padding:10px;text-decoration:none;color:inherit">${x[0]}</a>`).join('')};
     input?.addEventListener('input',()=>render(input.value)); render('');
+    document.getElementById('menu-toggle')?.addEventListener('click',()=>document.body.classList.toggle('drawer-open'));
   `}</script>
 </body>
 </html>
