@@ -10,7 +10,8 @@ export default function Base64HashEncoder() {
   const b64 = (encode: boolean, url = false) => {
     try {
       if (encode) {
-        let s = btoa(unescape(encodeURIComponent(input)));
+        const bytes = new TextEncoder().encode(input);
+        let s = btoa(String.fromCharCode(...bytes));
         if (url) s = s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         setOutput(s);
       } else {
