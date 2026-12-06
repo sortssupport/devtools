@@ -1,46 +1,162 @@
 # ParserDevTools
 
-A privacy-first, local-execution developer utility suite built with Astro, React islands, TypeScript and Tailwind CSS.
+A privacy-first, 100% client-side developer utility workbench built with **Astro 5**, **React 19** islands, **TypeScript**, and **Tailwind CSS v4**. Every parser, validator, encoder, diff, and schedule calculation runs locally in the browser—no user data is ever uploaded or stored on a server.
 
-## Development
+---
+
+## Features & Included Tools
+
+| Tool | Route | Capabilities |
+| --- | --- | --- |
+| **JSON Formatter & Validator** | `/json-formatter` | Beautify (2 or 4 spaces), minify, validate with syntax error character positions, copy, and download `.json` files |
+| **JSON Diff Checker** | `/json-diff` | Side-by-side JSON comparison with optional key-order normalization and highlighted additions/removals |
+| **JSON to TypeScript & SQL** | `/json-to-typescript` | Infer nested TypeScript interfaces and `CREATE TABLE` SQL DDL from JSON payloads |
+| **JWT Decoder** | `/jwt-decoder` | Decode Base64URL header & payload claims, inspect `iat`/`nbf`/`exp` in local and UTC time, and check expiry status |
+| **Regex Tester & Cheat Sheet** | `/regex-tester` | Live JavaScript `RegExp` testing, `g`/`i`/`m`/`s` flags, highlighted matches, capture groups, and presets (Email, Indian PAN, Aadhaar, URL, ISO Date) |
+| **Cron Expression Generator** | `/cron-expression-generator` | Visual 5-field Unix cron builder, plain-English translation, and next 10 execution previews (Local & UTC) |
+| **Base64, URL & Crypto Hash Encoder** | `/base64-hash-encoder` | Base64, Base64URL, URL encode/decode, Web Crypto `SHA-256` & `SHA-512` hashing, and bulk UUID v4 generation |
+
+Additional static pages: `/about`, `/privacy-policy`, `/terms`, and `/contact`.
+
+---
+
+## UI & Design System
+
+- **Restrained, neutral-first palette**: Uses paper-light defaults (`#fafafa` / `#ffffff`, `#18181b` ink, `#e4e4e7` borders) with a single muted blue accent (`#2563eb` light / `#3b82f6` dark) and subtle semantic status colors (`--ok`, `--err`) only where meaningful.
+- **Light & Dark Themes**: Toggle via the header `◐` button; preference is persisted in `localStorage`.
+- **Command Search (`⌘K` / `Ctrl+K`)**: Instant modal tool switcher accessible from the header or keyboard shortcut.
+- **Responsive Layout**: Sticky desktop sidebar that collapses into a mobile drawer on screens `< 768px`.
+
+---
+
+## Tech Stack
+
+- **Framework**: [Astro](https://astro.build/) `^5.16.6` (`output: 'static'`)
+- **UI Islands**: [React](https://react.dev/) `^19.3.1` via `@astrojs/react`
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) `^4.3.5` (`@tailwindcss/vite`) + CSS custom properties in `src/styles/global.css`
+- **Icons**: `lucide-react`
+- **Tool Libraries**:
+  - `diff` — JSON structural diffing
+  - `cron-parser` & `cronstrue` — Cron expression parsing, next-run calculation, and human-readable descriptions
+  - Native Browser APIs (`JSON`, `RegExp`, `atob`/`btoa`, `crypto.subtle`, `crypto.randomUUID`)
+- **SEO & Sitemap**: `@astrojs/sitemap` + JSON-LD structured data (`SeoSchema.astro`)
+- **Deployment Tooling**: `wrangler` (Cloudflare Pages)
+
+---
+
+## Project Structure
+
+```text
+parserdevtools/
+├── public/
+│   ├── ads.txt                 # AdSense publisher declaration
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── AdSlot.astro        # Dev preview / production AdSense slot wrapper
+│   │   ├── Base64HashEncoder.tsx
+│   │   ├── CopyButton.tsx      # Shared clipboard copy button with feedback
+│   │   ├── CronGenerator.tsx
+│   │   ├── JsonDiff.tsx
+│   │   ├── JsonFormatter.tsx
+│   │   ├── JsonToTypeScript.tsx
+│   │   ├── JwtDecoder.tsx
+│   │   ├── RegexTester.tsx
+│   │   ├── SeoSchema.astro     # JSON-LD WebApplication & FAQPage schema
+│   │   ├── ToolGuide.astro     # Usage guide & FAQ section per tool
+│   │   └── analytics.ts        # GA4 custom event helper (tool_used, copy_output, download_file)
+│   ├── layouts/
+│   │   └── ToolLayout.astro    # Shared shell: header, sidebar, search modal, theme toggle, footer
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── json-formatter.astro
+│   │   ├── json-diff.astro
+│   │   ├── json-to-typescript.astro
+│   │   ├── jwt-decoder.astro
+│   │   ├── regex-tester.astro
+│   │   ├── cron-expression-generator.astro
+│   │   ├── base64-hash-encoder.astro
+│   │   ├── about.astro
+│   │   ├── privacy-policy.astro
+│   │   ├── terms.astro
+│   │   └── contact.astro
+│   └── styles/
+│       └── global.css          # Theme tokens, button/toolbar/editor primitives, responsive rules
+├── .env.example
+├── astro.config.mjs
+├── package.json
+├── tsconfig.json
+├── wrangler.jsonc
+├── AGENTS.md
+└── POST_DEPLOYMENT.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** `>= 18.20.8` (Node 22 LTS recommended)
+
+### Installation & Local Development
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Astro 5 supports Node 18.20.8 or newer. The production site is fully static.
+The app runs locally at `http://localhost:4321/`.
 
-## Build
+> **Note:** On Windows PowerShell where `npm.ps1` execution is restricted, use `npm.cmd` / `npx.cmd` instead of `npm` / `npx`.  
+> Background dev server mode (per `AGENTS.md`): `astro dev --background` (manage with `astro dev status`, `astro dev logs`, `astro dev stop`).
+
+### Production Build & Preview
 
 ```powershell
 npm run build
 npm run preview
 ```
 
-The deployable Cloudflare Pages output is in `dist/`.
+Static output is generated in `dist/`.
 
-## Cloudflare Pages
+---
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Compatibility Node: Node 22 or current LTS
-- Add environment values from `.env.example` under Pages environment variables.
-- Add a custom domain and Cloudflare-provided SSL in Pages settings.
+## Environment Variables
 
-For CLI deployment:
+Copy `.env.example` to `.env` for local configuration, or set these in your hosting provider (e.g., Cloudflare Pages):
+
+| Variable | Description |
+| --- | --- |
+| `PUBLIC_SITE_URL` | Canonical production URL (defaults to `https://parserdevtools.com`) |
+| `PUBLIC_ADSENSE_CLIENT_ID` | Google AdSense publisher ID (`ca-pub-...`) |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics beacon token |
+| `PUBLIC_GA4_ID` | Google Analytics 4 measurement ID (`G-...`) |
+
+---
+
+## Analytics & Advertising
+
+- **Analytics**: `src/components/analytics.ts` emits `tool_used`, `copy_output`, and `download_file` events to `gtag` when `PUBLIC_GA4_ID` is configured.
+- **Advertising**: `src/components/AdSlot.astro` renders subtle placeholder boxes in development (`import.meta.env.DEV`) and Google AdSense `<ins class="adsbygoogle">` units in production when `PUBLIC_ADSENSE_CLIENT_ID` is set. Update `public/ads.txt` with your publisher ID before production launch.
+
+---
+
+## Deployment (Cloudflare Pages)
+
+### Dashboard (Git Integration)
+
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+- **Node version**: Node 22 (or current LTS)
+- Add environment variables from `.env.example` under **Settings > Environment variables**.
+
+### Wrangler CLI
 
 ```powershell
-npm install -D wrangler
 npx wrangler login
 npm run build
 npx wrangler pages deploy dist --project-name parserdevtools
 ```
 
-## Analytics and advertising
-
-Set `PUBLIC_ADSENSE_CLIENT_ID`, `PUBLIC_CF_ANALYTICS_TOKEN`, and `PUBLIC_GA4_ID` in Cloudflare Pages. Replace the placeholder publisher ID in `public/ads.txt` with the real AdSense ID. Create real ad-slot IDs before production monetization.
-
-## Launch
-
-See `POST_DEPLOYMENT.md` for the complete custom-domain, sitemap, Search Console, Bing, analytics and AdSense checklist.
+For custom domain setup, Search Console/Bing sitemap submission (`sitemap-index.xml`), analytics verification, and AdSense approval steps, see [POST_DEPLOYMENT.md](file:///c:/parserdevtools/POST_DEPLOYMENT.md).
