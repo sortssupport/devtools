@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextCaseSlugGenerator from '../components/TextCaseSlugGenerator';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Text Case Converter & URL Slug Generator';
+const description = 'Convert text or variable lists to camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, Title Case, and SEO-friendly URL slugs.';
+const url = 'https://devtools.sortstooltech.com/text-case-slug-generator';
+const faq = [
+  { question: 'Can I convert a list of variable names at once?', answer: 'Yes. Put one name or phrase on each line to generate all seven naming styles for every non-empty line.' },
+  { question: 'How are camelCase and acronyms handled?', answer: 'Common lower-to-upper and acronym-to-word boundaries are split before converting, so HTTPResponseCode becomes separate words.' },
+  { question: 'Are accented characters supported in URL slugs?', answer: 'Accents are normalized and combining marks removed. Remaining letters and numbers are joined with hyphens.' },
+  { question: 'Does the tool send text to a server?', answer: 'No. Case conversion and slug generation run locally in your browser tab.' },
+];
+const guide = `A case converter is useful when the same concept must appear in source code, configuration, documentation, and a public URL. Enter a phrase or a list of names, one per line. Each non-empty line produces camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, Title Case, and an SEO-friendly URL slug. Results update as you type, making it practical to convert a column of field names or compare naming conventions before adding them to a codebase.
+
+The word splitter treats spaces, punctuation, underscores, and hyphens as separators. It also recognizes common transitions between lowercase letters and uppercase letters, and between an acronym and a following capitalized word. For example, HTTPResponseCode becomes the words HTTP, Response, and Code before conversion. This heuristic cannot know every project's acronym dictionary or language-specific convention, so inspect identifiers such as XMLHTTPParser, OAuthURL, or product abbreviations and correct any split that does not match your team's vocabulary. Numbers remain part of a word and are retained in each output.
+
+camelCase begins with a lowercase word and capitalizes subsequent words. PascalCase capitalizes the first letter of each word. snake_case joins lowercase words with underscores, while SCREAMING_SNAKE_CASE uses uppercase letters. kebab-case joins lowercase words with hyphens and is common in CSS class names and URL paths. Title Case capitalizes each word for labels and headings; it does not apply nuanced editorial capitalization for short articles or prepositions. Choose the form required by the target language, framework, database, or content style guide rather than treating one format as universally correct.
+
+SEO URL slugs use the same normalized lowercase words joined by hyphens. Unicode text is normalized with NFKD and combining accent marks are removed, so many accented Latin letters become their unaccented equivalents. The slug keeps Unicode letters and numbers but removes punctuation and symbols. Search engines and applications can handle non-ASCII URLs, but your product may have a policy that requires ASCII-only slugs, transliteration for a particular writing system, or reserved-word handling. Review the output against the actual router and content-management system before publishing.
+
+Bulk conversion is line-oriented: each non-empty line is treated as an independent source value, and blank lines are skipped. The tool does not deduplicate, validate language keywords, escape database identifiers, or check whether a proposed slug is already in use. Before creating routes, verify uniqueness and add any required redirects for existing URLs. For source code, run your project's formatter, linter, and type checker after renaming symbols; changing case can affect imports on case-sensitive filesystems. Review generated names when a term contains punctuation, an initialism, a mixed-script word, or a language-specific casing rule, since automated splitting is necessarily a heuristic. Keep one canonical spelling in your schema or API contract and apply it consistently to dependent code, docs, and tests. This page performs string processing locally in the browser and does not upload the input list.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Developer Case Converter &amp; URL Slug Generator</h1>
+  <p class="muted">Convert phrases or variable lists into seven practical naming and URL formats.</p>
+  <p class="privacy-note">All text is transformed locally — no upload.</p>
+  <TextCaseSlugGenerator client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the developer case converter and slug generator" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

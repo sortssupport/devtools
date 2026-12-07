@@ -48,7 +48,7 @@ export default function Base64HashEncoder() {
   };
 
   return (
-    <div className="panel" style={{ padding: 16 }}>
+    <div className="panel tool-workspace">
       <div className="toolbar">
         <div className="toolbar-group">
           <button type="button" className="btn" onClick={() => setInput('DevTools')}>

@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CommaDelimiterConverter from '../components/CommaDelimiterConverter';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Comma Separator & SQL IN Clause Converter Online';
+const description = 'Convert spreadsheet columns and delimited lists to comma-separated values, quoted SQL IN clauses, arrays, or clean newline lists in your browser.';
+const url = 'https://devtools.sortstooltech.com/comma-delimiter-converter';
+const faq = [
+  { question: 'Can I convert a spreadsheet column into a SQL IN clause?', answer: 'Yes. Paste the copied column, select Newline as the input delimiter, then choose SQL IN or NOT IN and a quote style for text values.' },
+  { question: 'Which delimiters can I convert?', answer: 'Choose newline, comma, pipe, semicolon, tab, or enter a custom delimiter independently for input and output.' },
+  { question: 'Does Swap Input/Output convert the list back?', answer: 'Yes. Swap moves the generated output into the input, reverses the delimiter settings, and clears output-only quoting and wrapping for a clean reverse conversion.' },
+  { question: 'Is my list sent to a server?', answer: 'No. Parsing and conversion run locally in your browser tab; the list is not uploaded to DevTools.' },
+];
+const guide = `A comma separator converter is useful whenever a list moves between a spreadsheet, a query editor, a configuration file, and a command-line tool. Copy a single column from Excel or Google Sheets and paste it into the input. Spreadsheet clipboard data is commonly tab-delimited, while a copied vertical range often appears as one value per line. Select the delimiter that matches the text you actually pasted; the tool does not guess whether commas inside a value are data or separators. The item count updates as cleanup settings change, so you can confirm that a short sample has the expected number of values before processing a longer list.
+
+Choose an output delimiter separately from the input delimiter. For example, turn newline-separated account IDs into a comma-separated sequence, pipe-delimited log keys into a semicolon-separated list, or a CSV-style list back into one value per line. If your source uses a multi-character marker, select Custom and enter that exact text. Keep a copy of the original source if the delimiter also occurs inside values. Quoted fields are handled so common quoted separators stay part of their values, but unusual escape conventions should be checked against a representative test case.
+
+For SQL work, choose Single quotes for text values and select SQL IN to add the clause wrapper. The output is a convenient query fragment, not a complete or parameterized query. Use database parameters for application queries, validate identifiers separately, and do not concatenate untrusted input into executable SQL. Numeric identifiers can be left unquoted when your database expects numbers; retain leading zeros as text when they identify codes, postal values, or account numbers rather than quantities. The PostgreSQL ARRAY preset is intended for array expressions. JSON Array produces valid JSON syntax with JSON string escaping, so its separators and quote marks follow JSON rules rather than the other display preferences.
+
+Cleanup controls change the values before output is generated. Trimming removes spaces at the beginning and end of each item; removing empty values drops blank lines or empty delimited fields; removing duplicates keeps the first copy encountered. Duplicate matching is case-sensitive, so "ABC" and "abc" remain distinct. If a blank entry is meaningful to your workflow, turn off the empty-value option and verify the resulting separators. The live item badge reflects the cleaned list, which makes these choices visible instead of silently hiding data.
+
+Use Swap Input/Output to reverse a conversion without selecting the delimiters again. The generated result becomes the next input, the input and output delimiter choices exchange places, and wrapper and quote formatting are reset so a list can be read back into columns. Check the first and last values after swapping, especially when values contain quotes or separators. For production queries, test the fragment with a small known dataset, inspect escaping and data types, and prefer prepared statements. All parsing, cleanup, wrapping, and formatting happen in this tab; avoid leaving sensitive lists on shared devices or copying them into untrusted applications.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Comma Delimiter &amp; SQL IN Clause Converter</h1>
+  <p class="muted">Convert spreadsheet columns and delimited strings into SQL lists, arrays, or clean columns.</p>
+  <p class="privacy-note">Runs locally in your browser — input is never uploaded.</p>
+  <CommaDelimiterConverter client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the comma separator and SQL IN clause converter" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

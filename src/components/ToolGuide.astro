@@ -1,22 +1,24 @@
 ---
-interface Props { title: string; description: string; faq: { question: string; answer: string }[]; guide?: string }
-const { title, description, faq, guide = description } = Astro.props;
+interface Props { title: string; description: string; faq: { question: string; answer: string }[]; guide?: string; customGuide?: boolean }
+const { title, description, faq, guide = description, customGuide = false } = Astro.props;
 ---
 <article class="panel" style="margin-top:24px;padding:24px 28px">
   <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;letter-spacing:-0.01em">How to use {title}</h2>
-  <ol style="line-height:1.75;padding-left:20px;color:var(--muted);font-size:14px">
+  {!customGuide && <ol style="line-height:1.75;padding-left:20px;color:var(--muted);font-size:14px">
     <li>Enter or paste the source data in the input area.</li>
     <li>Choose the available formatting or validation option.</li>
     <li>Review the local result, then copy or download your output.</li>
-  </ol>
+  </ol>}
   <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">Why client-side processing protects your data</h3>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 12px">{description} All calculations happen in this browser tab using JavaScript and browser-native APIs. DevTools does not receive, store, or transmit your JSON, JWT, credentials, regex patterns, cron schedules, or generated hashes.</p>
-  <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">Practical examples and common syntax errors</h3>
+  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 12px">{description} Processing happens in this browser tab. DevTools does not receive, store, or transmit the content entered into this tool workspace.</p>
+  <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">{customGuide ? 'Practical guide and workflow' : 'Practical examples and common syntax errors'}</h3>
   <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">{guide}</p>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">A practical workflow is to keep an untouched copy of important input, make one transformation at a time, and compare the output with the source before using it elsewhere. Start with a small representative example, include boundary cases such as empty values and non-ASCII text, and then test a larger real-world sample. If output differs from expectations, inspect the first reported error and check the selected mode, indentation, dialect, or delimiter before changing the source.</p>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Privacy is built into this workflow: parsing, formatting, conversion, and previews run locally in the browser tab. DevTools does not send the editor contents to an application API. Avoid pasting secrets into shared or public computers, and remember that browser extensions, clipboard history, screen recording, or downloads are outside this page’s control. Clear the workspace before leaving a device if its local session is not trusted.</p>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Use the result as a development aid rather than as a substitute for testing in the destination system. Formatters may normalize spacing and syntax; converters may need schema-specific adjustments; previews should be reviewed before publication; and minification can change how code is displayed even when behavior is intended to remain the same. Validate output with the exact compiler, parser, database, or runtime that will consume it.</p>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0">The browser-only design means this tool can work without creating an account or uploading a working file. For repeatable team workflows, keep source files under version control and use automated checks in addition to this page. Error messages are designed to guide correction, but not every downstream constraint can be inferred from a fragment of input. Confirm compatibility, licensing, and production readiness before shipping transformed content.</p>
+  {!customGuide && <>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">A practical workflow is to keep an untouched copy of important input, make one transformation at a time, and compare the output with the source before using it elsewhere. Start with a small representative example, include boundary cases such as empty values and non-ASCII text, and then test a larger real-world sample. If output differs from expectations, inspect the first reported error and check the selected mode, indentation, dialect, or delimiter before changing the source.</p>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Privacy is built into this workflow: parsing, formatting, conversion, and previews run locally in the browser tab. DevTools does not send the editor contents to an application API. Avoid pasting secrets into shared or public computers, and remember that browser extensions, clipboard history, screen recording, or downloads are outside this page’s control. Clear the workspace before leaving a device if its local session is not trusted.</p>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Use the result as a development aid rather than as a substitute for testing in the destination system. Formatters may normalize spacing and syntax; converters may need schema-specific adjustments; previews should be reviewed before publication; and minification can change how code is displayed even when behavior is intended to remain the same. Validate output with the exact compiler, parser, database, or runtime that will consume it.</p>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0">The browser-only design means this tool can work without creating an account or uploading a working file. For repeatable team workflows, keep source files under version control and use automated checks in addition to this page. Error messages are designed to guide correction, but not every downstream constraint can be inferred from a fragment of input. Confirm compatibility, licensing, and production readiness before shipping transformed content.</p>
+  </>}
   <h3 style="font-size:15px;font-weight:600;margin:22px 0 12px">Frequently asked questions</h3>
   <div style="display:grid;gap:14px">
     {faq.map((item) => (

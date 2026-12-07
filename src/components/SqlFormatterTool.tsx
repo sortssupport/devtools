@@ -26,7 +26,7 @@ export default function SqlFormatterTool() {
   };
 
   return (
-    <div className="panel" style={{ padding: 16, display: 'grid', gap: 12 }}>
+    <div className="panel tool-workspace" style={{ display: 'grid', gap: 12 }}>
       <label>SQL dialect
         <select className="field-input" value={dialect} onChange={(event) => setDialect(event.target.value as typeof dialect)}>
           {dialects.map(([value, name]) => <option key={value} value={value}>{name}</option>)}

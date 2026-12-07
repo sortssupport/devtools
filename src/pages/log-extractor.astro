@@ -1,0 +1,35 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import LogExtractor from '../components/LogExtractor';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Log Extractor: Find IPs, Emails, UUIDs & URLs';
+const description = 'Filter application and server logs locally to extract unique IPv4 or IPv6 addresses, emails, UUIDs, URLs, and lines matching or excluding a keyword.';
+const url = 'https://devtools.sortstooltech.com/log-extractor';
+const faq = [
+  { question: 'Which values can the log extractor find?', answer: 'Choose IPv4 addresses, IPv6 addresses, email addresses, UUIDs, URLs, or complete lines that match or exclude a keyword.' },
+  { question: 'Are extracted values deduplicated?', answer: 'Address, email, UUID, and URL results are unique. Keyword modes retain matching source lines and their original order.' },
+  { question: 'Can I filter log lines without a regular expression?', answer: 'Yes. Enter a keyword and choose matching or excluding lines, with an option to ignore letter case.' },
+  { question: 'Are production logs uploaded?', answer: 'No. The extractor scans text in your browser tab only; it does not send log contents to a server.' },
+];
+const guide = `Production logs often contain a small value that is difficult to find in a large block of text. Paste a log excerpt into the input panel and choose a value type or line filter. The extractor can identify IPv4 addresses, IPv6 address candidates, email addresses, UUIDs, and HTTP or HTTPS URLs. Address and token modes return unique matches in the order they first appeared, which makes the output easier to copy into an incident note or a follow-up check. Keyword modes work on complete lines and preserve their original order, including repeated lines.
+
+Use IPv4 extraction to gather client, proxy, or service addresses from access logs. Candidate addresses are checked for four numeric octets and each octet must be within the valid range. IPv6 text is extracted and validated using the browser URL parser; compressed notation is supported, but zone identifiers and unusual log escaping may not be. An IPv4-mapped IPv6 address can contain an IPv4 suffix, so choose the mode that matches the representation you need. Validate network ranges and ownership with your organization’s approved IPAM or security tools; this page only extracts strings and does not determine whether an address is trusted or routable.
+
+Email, UUID, and URL modes use practical text patterns rather than a full application schema. Real logs may redact values, split them across fields, encode punctuation, or include trailing punctuation around a URL. Review copied results before opening links or using them as identifiers. The extractor does not resolve URLs, contact endpoints, validate that an email inbox exists, or check a UUID against an external system. It only returns matches found in the pasted text.
+
+For line filtering, enter a keyword and choose matching or excluding lines. Case-insensitive matching is useful for words such as ERROR that may appear in different capitalization. If you need a case-sensitive filter, turn the option off. An empty keyword intentionally produces no matching results rather than returning every line. This feature performs literal text matching, not regular-expression evaluation, so punctuation is treated as ordinary text and regular-expression metacharacters have no special meaning.
+
+Large logs can contain personally identifying information, authentication headers, session identifiers, IP addresses, or internal hostnames. Paste only the excerpt needed for analysis and follow your incident-response data-handling rules. The parser runs in the current browser tab and sends no log text to DevTools, but browser extensions, clipboard history, screen captures, downloads, and shared devices remain outside the page’s control. Clear the workspace when finished, especially on a shared workstation.
+
+Use the copied output as an investigation aid. Preserve timestamps and surrounding context in the source record before escalating an incident; a standalone address or token may not show which request produced it. Confirm extracted values against the original log and use established log-search, SIEM, or network tools for broader correlation. This page does not alter source files, connect to production systems, or execute commands.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Log Line Filter &amp; Pattern Extractor</h1>
+  <p class="muted">Extract unique addresses, emails, UUIDs, URLs, or relevant lines from local log text.</p>
+  <p class="privacy-note">Production log text remains in this browser — no upload.</p>
+  <LogExtractor client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the server log line filter and pattern extractor" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

@@ -1,32 +1,103 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import {
+  Binary,
+  BookOpenText,
+  Braces,
+  CaseSensitive,
+  Clock3,
+  Code,
+  CodeXml,
+  Database,
+  FileCode,
+  FileJson,
+  FileSpreadsheet,
+  GitCompareArrows,
+  Image,
+  KeyRound,
+  ListFilter,
+  Palette,
+  Regex,
+  ScanSearch,
+  ShieldCheck,
+  Shield,
+  Terminal,
+  TextSearch,
+  Workflow,
+} from 'lucide-react';
+
 const title = 'Developer Tools | DevTools';
 const description = 'Free browser-based JSON, code formatting, conversion, security, and text tools. Private client-side processing with no uploads.';
 const url = 'https://devtools.sortstooltech.com';
 const groups = [
-  { title: 'JSON & Data', tools: [
-    { title: 'JSON Formatter, Validator & Minifier', href: '/json-formatter', desc: 'Format, validate, beautify and minify JSON.' },
-    { title: 'JSON to TypeScript & SQL', href: '/json-to-typescript', desc: 'Infer TypeScript interfaces and SQL definitions.' },
-    { title: 'JSON to CSV Converter', href: '/json-to-csv', desc: 'Convert JSON records and delimited data.' },
-    { title: 'YAML to JSON Converter', href: '/yaml-to-json', desc: 'Convert YAML and JSON with syntax feedback.' },
-  ] },
-  { title: 'Code Formatters & Minifiers', tools: [
-    { title: 'XML Formatter & Validator', href: '/xml-formatter', desc: 'Format, minify and validate well-formed XML.' },
-    { title: 'HTML Formatter', href: '/html-formatter', desc: 'Beautify markup and check explicit tag pairing.' },
-    { title: 'CSS Minifier & Formatter', href: '/css-minifier', desc: 'Compress CSS and measure byte-size savings.' },
-    { title: 'JavaScript Minifier & Formatter', href: '/js-minifier', desc: 'Minify or beautify JavaScript locally.' },
-    { title: 'SQL Formatter', href: '/sql-formatter', desc: 'Format SQL for common database dialects.' },
-  ] },
-  { title: 'Encoders, Security & Testers', tools: [
-    { title: 'Base64, URL & Hash Encoder', href: '/base64-hash-encoder', desc: 'Encode, decode, hash and generate UUIDs.' },
-    { title: 'JWT Decoder', href: '/jwt-decoder', desc: 'Inspect JWT claims and expiry locally.' },
-    { title: 'Regex Tester', href: '/regex-tester', desc: 'Test patterns, flags and capture groups.' },
-    { title: 'Cron Expression Generator', href: '/cron-expression-generator', desc: 'Build schedules and preview future runs.' },
-  ] },
-  { title: 'Editors & Diff', tools: [
-    { title: 'JSON & Text Diff Checker', href: '/json-diff', desc: 'Compare JSON payloads or general text.' },
-    { title: 'Markdown Editor & Preview', href: '/markdown-editor', desc: 'Edit Markdown and preview sanitized HTML.' },
-  ] },
+  {
+    title: 'JSON & Data',
+    tools: [
+      { title: 'JSON Formatter & Minifier', href: '/json-formatter', desc: 'Format, validate, and minify JSON with instant feedback.', icon: Braces, tone: 'indigo' },
+      { title: 'JSON to TypeScript & SQL', href: '/json-to-typescript', desc: 'Generate TypeScript interfaces and SQL table definitions.', icon: FileCode, tone: 'blue' },
+      { title: 'JSON to CSV Converter', href: '/json-to-csv', desc: 'Convert JSON records to clean, downloadable CSV.', icon: FileSpreadsheet, tone: 'emerald' },
+      { title: 'YAML to JSON Converter', href: '/yaml-to-json', desc: 'Convert YAML and JSON with readable syntax feedback.', icon: FileJson, tone: 'amber' },
+    ],
+  },
+  {
+    title: 'Code Formatters & Minifiers',
+    tools: [
+      { title: 'XML Formatter & Validator', href: '/xml-formatter', desc: 'Format, minify, and validate well-formed XML.', icon: CodeXml, tone: 'purple' },
+      { title: 'HTML Formatter', href: '/html-formatter', desc: 'Beautify markup and inspect tag structure.', icon: Code, tone: 'orange' },
+      { title: 'CSS Minifier & Formatter', href: '/css-minifier', desc: 'Format or compress CSS and compare output size.', icon: FileCode, tone: 'blue' },
+      { title: 'JavaScript Minifier & Formatter', href: '/js-minifier', desc: 'Format or minify JavaScript directly in your browser.', icon: FileCode, tone: 'amber' },
+      { title: 'SQL Formatter', href: '/sql-formatter', desc: 'Format SQL for common database dialects.', icon: Database, tone: 'cyan' },
+    ],
+  },
+  {
+    title: 'Encoders, Security & Testers',
+    tools: [
+      { title: 'Base64, URL & Hash Encoder', href: '/base64-hash-encoder', desc: 'Encode, decode, hash, and generate UUIDs locally.', icon: Binary, tone: 'violet' },
+      { title: 'JWT Decoder', href: '/jwt-decoder', desc: 'Inspect JWT headers, claims, and expiry details.', icon: KeyRound, tone: 'rose' },
+      { title: 'Regex Tester', href: '/regex-tester', desc: 'Test patterns, flags, matches, and capture groups.', icon: Regex, tone: 'emerald' },
+      { title: 'Cron Expression Generator', href: '/cron-expression-generator', desc: 'Build schedules and preview upcoming run times.', icon: Clock3, tone: 'blue' },
+    ],
+  },
+  {
+    title: 'Editors & Diff',
+    tools: [
+      { title: 'JSON & Text Diff Checker', href: '/json-diff', desc: 'Compare JSON structures or plain text side by side.', icon: ScanSearch, tone: 'indigo' },
+      { title: 'Markdown Editor & Preview', href: '/markdown-editor', desc: 'Write Markdown and preview sanitized HTML.', icon: BookOpenText, tone: 'purple' },
+    ],
+  },
+  {
+    title: 'Database & Support Tools',
+    tools: [
+      { title: 'Comma Delimiter Converter', href: '/comma-delimiter-converter', desc: 'Convert spreadsheet columns into SQL lists, arrays, or delimited values.', icon: ListFilter, tone: 'indigo' },
+      { title: 'List Compare & Deduplicate', href: '/list-compare-deduplicate', desc: 'Find unique items, overlaps, and a deduplicated union from two lists.', icon: GitCompareArrows, tone: 'blue' },
+      { title: 'Unix Timestamp Converter', href: '/timestamp-converter', desc: 'Convert epoch timestamps and dates across UTC, local time, and IST.', icon: Clock3, tone: 'cyan' },
+      { title: 'CSV to SQL INSERT', href: '/csv-to-sql-insert', desc: 'Generate escaped SQL inserts from CSV or spreadsheet data.', icon: Database, tone: 'emerald' },
+      { title: 'Log Extractor', href: '/log-extractor', desc: 'Extract IPs, emails, UUIDs, URLs, or matching log lines locally.', icon: TextSearch, tone: 'rose' },
+    ],
+  },
+  {
+    title: 'Frontend & Design',
+    tools: [
+      { title: 'Color Converter & Contrast Checker', href: '/color-converter-contrast', desc: 'Convert color formats and check WCAG text contrast.', icon: Palette, tone: 'rose' },
+      { title: 'Mermaid Diagram Editor', href: '/mermaid-diagram-editor', desc: 'Edit diagrams with live preview and SVG or PNG export.', icon: Workflow, tone: 'indigo' },
+      { title: 'SVG Optimizer', href: '/svg-optimizer', desc: 'Minify SVG markup, compare byte size, and create CSS data URIs.', icon: Image, tone: 'blue' },
+    ],
+  },
+  {
+    title: 'API & DevOps',
+    tools: [
+      { title: 'cURL to Code Converter', href: '/curl-to-code', desc: 'Convert cURL commands to fetch, Axios, and Python requests.', icon: Code, tone: 'cyan' },
+      { title: 'Linux Chmod Calculator', href: '/chmod-calculator', desc: 'Convert permission matrices to octal and symbolic modes.', icon: Terminal, tone: 'amber' },
+      { title: 'Password & API Key Generator', href: '/password-api-key-generator', desc: 'Generate secure passwords, 256-bit secrets, and .env values.', icon: KeyRound, tone: 'emerald' },
+      { title: 'HTTP Header Inspector', href: '/http-status-headers', desc: 'Explain HTTP headers and search common status codes.', icon: Shield, tone: 'violet' },
+    ],
+  },
+  {
+    title: 'Text & Generators',
+    tools: [
+      { title: 'Text Case & Slug Generator', href: '/text-case-slug-generator', desc: 'Convert text to code naming styles and URL slugs.', icon: CaseSensitive, tone: 'orange' },
+    ],
+  },
 ];
 const faq = [
   { question: 'Does DevTools upload my data?', answer: 'No. The listed utilities process input in the browser and do not send tool contents to an application server.' },
@@ -36,32 +107,66 @@ const faq = [
 ];
 ---
 <ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
-  <section style="margin-bottom:28px">
-    <h1 style="font-size:30px;font-weight:650;letter-spacing:-0.03em;margin:0 0 8px">DevTools by SortsToolTech</h1>
-    <p class="muted" style="font-size:15px;line-height:1.6;max-width:640px;margin:0 0 12px">Developer utilities that stay in your browser. Format data, inspect tokens, test code, and convert files locally without uploads.</p>
-    <p class="privacy-note">Runs 100% client-side — your data never leaves this tab.</p>
+  <section class="home-hero">
+    <span class="privacy-pill"><ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />100% Client-Side — Zero Server Uploads</span>
+    <h1>Developer tools, without the busywork.</h1>
+    <p>Format data, inspect tokens, test code, and convert files with fast tools that run privately in your browser.</p>
+    <label class="hero-search-wrap">
+      <ScanSearch size={18} aria-hidden="true" />
+      <span class="sr-only">Filter developer tools</span>
+      <input id="tool-filter" type="search" class="hero-search" placeholder="Find a tool... (e.g. JSON, SQL, regex)" autocomplete="off" />
+    </label>
   </section>
 
+  <div id="no-tool-results" class="search-empty" hidden>No tools match that search. Try another term.</div>
   {groups.map((group) => (
-    <section aria-label={group.title} style="margin:0 0 26px">
-      <h2 style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px">{group.title}</h2>
+    <section class="tool-section" aria-label={group.title} data-tool-section>
+      <h2>{group.title}</h2>
       <div class="tool-grid">
-        {group.tools.map((tool) => (
-          <a href={tool.href} class="tool-card">
-            <h3 style="margin:0 0 6px;font-size:15px;font-weight:600">{tool.title}</h3>
-            <p class="muted" style="margin:0;font-size:13.5px;line-height:1.5">{tool.desc}</p>
-          </a>
-        ))}
+        {group.tools.map((tool) => {
+          const Icon = tool.icon;
+          return (
+            <a href={tool.href} class="tool-card" data-tool-card data-search={`${tool.title} ${tool.desc} ${group.title}`.toLowerCase()}>
+              <span class:list={['tool-icon', `tone-${tool.tone}`]}><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span class="tool-card-copy">
+                <h3>{tool.title}</h3>
+                <p>{tool.desc}</p>
+              </span>
+            </a>
+          );
+        })}
       </div>
     </section>
   ))}
 
-  <section class="panel" style="margin-top:28px;padding:20px 24px">
-    <h2 style="font-size:16px;font-weight:600;margin:0 0 8px">Privacy by design</h2>
-    <p class="muted" style="line-height:1.7;font-size:14px;margin:0">DevTools by <a href="https://sortstooltech.com">SortsToolTech</a> is statically generated and served as portable assets at the CDN edge. Parsing, comparison, encoding, hashing and scheduling calculations run with JavaScript and native browser APIs. The application does not maintain an account, database, or server-side upload endpoint.</p>
+  <section class="panel home-info">
+    <h2>Privacy by design</h2>
+    <p>DevTools by <a href="https://sortstooltech.com">SortsToolTech</a> is statically generated and served as portable assets at the CDN edge. Parsing, comparison, encoding, diagram rendering, hashing, and scheduling calculations run in your browser. The application does not maintain an account, database, or server-side upload endpoint.</p>
   </section>
-  <section class="panel" style="margin-top:20px;padding:20px 24px">
-    <h2 style="font-size:16px;font-weight:600;margin:0 0 12px">Frequently asked questions</h2>
+  <section class="panel home-info">
+    <h2>Frequently asked questions</h2>
     {faq.map((item) => <details style="margin:8px 0"><summary>{item.question}</summary><p class="muted">{item.answer}</p></details>)}
   </section>
 </ToolLayout>
+
+<script is:inline>
+  const filter = document.getElementById('tool-filter');
+  const sections = Array.from(document.querySelectorAll('[data-tool-section]'));
+  const emptyState = document.getElementById('no-tool-results');
+  filter?.addEventListener('input', () => {
+    const query = filter.value.trim().toLowerCase();
+    let visibleCount = 0;
+    sections.forEach((section) => {
+      const cards = Array.from(section.querySelectorAll('[data-tool-card]'));
+      let sectionCount = 0;
+      cards.forEach((card) => {
+        const matches = card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) sectionCount += 1;
+      });
+      section.hidden = sectionCount === 0;
+      visibleCount += sectionCount;
+    });
+    if (emptyState) emptyState.hidden = visibleCount > 0;
+  });
+</script>

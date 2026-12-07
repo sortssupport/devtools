@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ColorConverterContrast from '../components/ColorConverterContrast';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Color Converter & WCAG Contrast Checker';
+const description = 'Convert HEX, RGB, HSL, and OKLCH colors instantly, preview with a live picker, and check WCAG 2.1 text contrast locally in your browser.';
+const url = 'https://devtools.sortstooltech.com/color-converter-contrast';
+const faq = [
+  { question: 'Which color formats can I convert?', answer: 'Edit HEX, RGB, HSL, or OKLCH. The other formats and the live swatch update whenever the input is valid.' },
+  { question: 'How does the contrast checker calculate WCAG ratios?', answer: 'It linearizes sRGB channels, computes relative luminance, and divides the lighter luminance plus 0.05 by the darker luminance plus 0.05.' },
+  { question: 'What are the WCAG AA and AAA thresholds?', answer: 'Normal text needs 4.5:1 for AA and 7:1 for AAA. Large text needs 3:1 for AA and 4.5:1 for AAA.' },
+  { question: 'Does the checker upload colors?', answer: 'No. Color conversion and contrast calculations run in this browser tab without a server request.' },
+];
+const guide = `A color converter helps translate design tokens between CSS syntax, design tools, and implementation code. Enter a value in any of the four fields: HEX, RGB, HSL, or OKLCH. A valid edit immediately updates the live swatch and the other formats, so you can keep a design handoff consistent without repeatedly opening a separate conversion site. The native color picker is useful for selecting a visual starting point; the text fields are better for exact values copied from a stylesheet or design specification. Copy each representation independently when adding it to a variable, component, or documentation note.
+
+HEX expresses the red, green, and blue channels in compact hexadecimal notation. RGB makes those channel intensities explicit, while HSL describes hue, saturation, and lightness in a way that can be easier to adjust by eye. OKLCH uses perceptual lightness, chroma, and hue. Its lightness changes are often more visually uniform than HSL, which can make it useful when creating accessible color scales or related interface states. Browser support for modern CSS color syntax varies by target environment, so confirm that the actual browsers in your support matrix understand OKLCH before shipping it. The converter maps the displayed sRGB color to OKLCH and clips out-of-gamut values when converting back to a displayable RGB color.
+
+The contrast checker compares a foreground and background color using the WCAG relative-luminance formula. It first converts each sRGB channel to linear light, combines the channels with the specified luminance weights, and then computes the contrast ratio between the lighter and darker result. A ratio of 1:1 means the colors are identical; larger ratios indicate stronger contrast. WCAG 2.1 AA requires 4.5:1 for normal text and 3:1 for large text. AAA thresholds are 7:1 for normal text and 4.5:1 for large text. Large text generally means at least 18 point regular text or 14 point bold text; verify the exact sizing rules in the accessibility standard used by your team.
+
+Use the checker with the actual foreground and background pair rather than comparing either color against white by assumption. Include hover, focus, disabled, placeholder, and error states in the review. A passing ratio does not prove that a page is accessible: color must not be the only way information is communicated, focus indicators need inspection, and text size and weight affect which threshold applies. Check icons and graphical controls against the applicable non-text contrast requirements separately, because this panel reports text thresholds only. Gradients, transparency, overlays, images, and blend modes can produce different effective colors than the hex values shown here.
+
+For a reliable workflow, copy the exact computed colors from the design source, check the normal and large text results, then test the rendered component in both light and dark themes. If you change a token to improve one pair, retest every component that uses it; a shared brand color can appear on several backgrounds. Keep a note of whether a measured pair represents normal text, large text, or an interactive graphical object. The tool evaluates solid opaque sRGB colors and does not model alpha compositing or browser color management. All conversions, ratio calculations, and preview updates happen locally in your browser, and no color values are sent to DevTools.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Color Format Converter &amp; WCAG Contrast Checker</h1>
+  <p class="muted">Edit HEX, RGB, HSL, or OKLCH and check readable foreground/background pairs.</p>
+  <p class="privacy-note">Color values stay in this browser — no upload.</p>
+  <ColorConverterContrast client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the color converter and WCAG contrast checker" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

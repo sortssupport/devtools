@@ -47,7 +47,7 @@ export default function JwtDecoder() {
   const fmt = (n: number | undefined) => (n ? new Date(n * 1000).toLocaleString() + '\nUTC: ' + new Date(n * 1000).toUTCString() : '');
 
   return (
-    <div className="panel" style={{ padding: 16 }}>
+    <div className="panel tool-workspace">
       <div className="toolbar">
         <div className="toolbar-group">
           <button type="button" className="btn" onClick={() => setJwt(sample)}>

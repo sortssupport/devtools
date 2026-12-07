@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import MermaidDiagramEditor from '../components/MermaidDiagramEditor';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Mermaid Diagram Editor & SVG PNG Exporter';
+const description = 'Edit Mermaid flowcharts, sequence, ER, and state diagrams with a live local preview, zoom controls, and SVG or PNG export.';
+const url = 'https://devtools.sortstooltech.com/mermaid-diagram-editor';
+const faq = [
+  { question: 'Which Mermaid diagram templates are included?', answer: 'Choose Flowchart, Sequence Diagram, ER Diagram, or State Diagram, then edit the Mermaid source directly.' },
+  { question: 'Can I export a diagram as SVG or PNG?', answer: 'Yes. Download the rendered SVG or rasterize it locally to a 2x PNG using a browser canvas.' },
+  { question: 'Are diagrams uploaded to a server?', answer: 'No. Mermaid runs in your browser after this editor loads; diagram text and generated graphics are not sent to an API.' },
+  { question: 'Why does the preview show a syntax error?', answer: 'Mermaid requires valid diagram syntax. Check the template type, indentation, node names, and labels, then review the local parser message.' },
+];
+const guide = `Mermaid diagrams let teams describe flows and relationships in text that can be reviewed alongside code. Select a built-in flowchart, sequence, entity-relationship, or state template, then edit its source in the left pane. The preview renders automatically in the browser as you type. Templates provide a valid starting point and demonstrate the declaration syntax expected for each diagram family. If the preview reports an error, the editor keeps the source visible so you can correct it without losing work. Rendering is debounced briefly to avoid repeatedly rebuilding a diagram for every keystroke.
+
+Flowcharts describe decisions and process paths with nodes and directed edges. Sequence diagrams show messages between participants in time order. ER diagrams describe entities, attributes, and relationships that can help explain a data model. State diagrams show transitions between named states. Mermaid syntax has its own rules for identifiers, punctuation, direction keywords, and labels; refer to the current Mermaid syntax guide when a feature is not recognized by the version bundled with this page. Large diagrams are easier to maintain when they use descriptive identifiers, consistent labels, and smaller subgraphs or linked diagrams.
+
+The preview includes zoom controls for inspecting a dense graph without changing its source. Download SVG when you need resolution-independent output for a document, design tool, or code repository. SVG preserves vector lines and text. Download PNG when a destination accepts only raster images; the export draws the SVG onto a browser canvas at double resolution and adds a white background. Check text size and line contrast after export, especially if the image will be scaled down or placed on a colored surface. The generated filename is a generic diagram name, so rename it to match the project when saving.
+
+Mermaid is loaded only when the diagram editor mounts. Parsing, layout, preview rendering, zooming, and exports happen in the current browser; the page does not send source text to a diagram service. The renderer uses strict security settings, and SVG markup is sanitized before it is inserted into the preview. Still, treat pasted diagrams as project content and review generated files before publication. A diagram is an explanation, not a substitute for validating the system it depicts. Verify request order, failure paths, permissions, and data relationships against implementation and tests.
+
+For a useful workflow, begin with a small template, rename nodes to match the real feature, add edge labels that explain conditions, and test that the diagram remains understandable at its intended display size. Use one diagram to answer one question rather than compressing an entire architecture into a single page. Keep complex definitions under version control so changes can be reviewed over time. Syntax errors are displayed inline and do not trigger a network request. Browser extensions and shared-device screen capture remain outside this page's privacy boundary, so avoid adding credentials or other sensitive values to diagram labels.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Mermaid Live Diagram Editor</h1>
+  <p class="muted">Write flowcharts, sequences, ER models, and state diagrams with instant local preview.</p>
+  <p class="privacy-note">Mermaid renders in your browser — diagram text is not uploaded.</p>
+  <MermaidDiagramEditor client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the Mermaid live diagram editor" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

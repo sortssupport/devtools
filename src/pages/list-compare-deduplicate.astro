@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ListCompareDeduplicate from '../components/ListCompareDeduplicate';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'List Deduplicator & Compare Two Lists Online';
+const description = 'Compare two newline-separated lists, remove duplicates, and find each side’s unique values, their intersection, and the complete union locally.';
+const url = 'https://devtools.sortstooltech.com/list-compare-deduplicate';
+const faq = [
+  { question: 'How does the list comparison work?', answer: 'Each newline-separated input is treated as a set. The tool shows values unique to A, unique to B, common to both, and the union of both lists.' },
+  { question: 'Can matching ignore capitalization and whitespace?', answer: 'Yes. Enable case-insensitive matching and trim whitespace to normalize list values before comparing them.' },
+  { question: 'Does the union retain duplicate lines?', answer: 'No. The output tabs are set results, so repeated values are deduplicated while preserving the first occurrence and list order.' },
+  { question: 'Are lists uploaded?', answer: 'No. All matching and deduplication happens locally in your browser.' },
+];
+const guide = `Use the List Compare and Deduplicate tool to reconcile exports, compare access groups, audit deployment inventories, and find changes between two snapshots. Paste one value per line into List A and List B. A line is treated as one complete item, so commas or spaces inside an item are not separators. The tool refreshes the four result tabs as you type: values found only in A, values found only in B, values present on both sides, and the combined unique set. The count shown beside each tab is the number of distinct output values, not the original number of pasted lines.
+
+Start with a small sample that includes a duplicate, a value present in both lists, a value unique to each side, and a blank line. The trim option removes surrounding whitespace before comparisons and output; turn it off if leading or trailing spaces are intentionally part of an identifier. Empty or whitespace-only lines are ignored so a blank row does not become a member of the set. Case-insensitive matching compares normalized lowercase keys while displaying the first original spelling it encounters. This is useful for email addresses or case-insensitive hostnames, but it may be incorrect for case-sensitive file paths, passwords, database objects, or application identifiers.
+
+Each input is deduplicated before comparison. When the same value occurs several times in one list, the first occurrence remains and later copies do not inflate any result count. In A Only and In B Only, values retain the order they first appeared in their respective source. Common in Both follows List A order. All Unique starts with unique List A values and appends values that appeared only in List B. These stable ordering rules make repeated comparisons easier to review, though they do not sort results alphabetically.
+
+Common uses include finding newly granted permissions, detecting records absent from a refreshed extract, validating a rollout roster, and checking whether two QA test inventories agree. For large database exports, compare stable keys rather than entire records; differences in whitespace or formatting can make semantically identical rows look distinct unless you normalize them consistently. If you need a case-sensitive result, disable the case-insensitive option. If whitespace is significant, disable trimming. Keep those options fixed when comparing successive snapshots so a change in settings is not mistaken for a data change.
+
+Copy the active result tab to continue analysis in a spreadsheet, SQL editor, or code review. Before updating a production system, inspect representative values and confirm how the destination treats case, whitespace, Unicode normalization, and duplicate keys. The tool does not know your application’s identity rules or database collation. All list parsing, normalization, set comparison, and copying are performed in the current browser tab. Do not rely on the page to protect data from browser extensions, clipboard managers, screen captures, or other software on a shared workstation; clear sensitive inputs when finished.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>List Deduplicator &amp; Set Difference</h1>
+  <p class="muted">Compare two lists to find unique values, their overlap, and a deduplicated union.</p>
+  <p class="privacy-note">List comparison runs locally in this browser tab.</p>
+  <ListCompareDeduplicate client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the list deduplicator and set difference tool" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

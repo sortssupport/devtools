@@ -25,6 +25,27 @@ DevTools is a free browser-based developer utility platform operated by SortsToo
 - JSON and Text Diff: https://devtools.sortstooltech.com/json-diff
 - Markdown Editor: https://devtools.sortstooltech.com/markdown-editor
 
+## Database and support tools
+- Comma Delimiter and SQL IN Clause Converter: https://devtools.sortstooltech.com/comma-delimiter-converter
+- List Deduplicator and Set Difference: https://devtools.sortstooltech.com/list-compare-deduplicate
+- Unix Epoch Timestamp and Timezone Converter: https://devtools.sortstooltech.com/timestamp-converter
+- CSV and Excel to SQL INSERT Generator: https://devtools.sortstooltech.com/csv-to-sql-insert
+- Log Line Filter and Pattern Extractor: https://devtools.sortstooltech.com/log-extractor
+
+## Frontend and design
+- Color Format Converter and WCAG Contrast Checker: https://devtools.sortstooltech.com/color-converter-contrast
+- Mermaid Live Diagram Editor and SVG/PNG Exporter: https://devtools.sortstooltech.com/mermaid-diagram-editor
+- SVG Optimizer and CSS Data URI Converter: https://devtools.sortstooltech.com/svg-optimizer
+
+## API and DevOps
+- cURL to Fetch, Axios and Python Converter: https://devtools.sortstooltech.com/curl-to-code
+- Linux Chmod Permissions Calculator: https://devtools.sortstooltech.com/chmod-calculator
+- Secure Password and API Key Generator: https://devtools.sortstooltech.com/password-api-key-generator
+- HTTP Header Inspector and Status Code Lookup: https://devtools.sortstooltech.com/http-status-headers
+
+## Text and generators
+- Developer Case Converter and URL Slug Generator: https://devtools.sortstooltech.com/text-case-slug-generator
+
 Privacy policy: https://devtools.sortstooltech.com/privacy-policy
 Terms of use: https://devtools.sortstooltech.com/terms
 About: https://devtools.sortstooltech.com/about

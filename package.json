@@ -25,10 +25,12 @@
     "js-yaml": "^5.5.0",
     "lucide-react": "^1.88.0",
     "marked": "^18.4.0",
+    "mermaid": "^12.4.1",
     "papaparse": "^5.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sql-formatter": "^15.10.0",
+    "svgo": "^4.1.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

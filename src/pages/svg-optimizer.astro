@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import SvgOptimizer from '../components/SvgOptimizer';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'SVG Optimizer & CSS Data URI Converter';
+const description = 'Optimize and minify SVG markup in your browser with exact UTF-8 byte savings, a light/dark/checkerboard preview, and copy-ready CSS data URIs.';
+const url = 'https://devtools.sortstooltech.com/svg-optimizer';
+const faq = [
+  { question: 'How does the SVG optimizer reduce file size?', answer: 'SVGO applies its browser build of the default SVG optimization plugins with multipass enabled, then reports UTF-8 byte counts.' },
+  { question: 'Can I preview an SVG on different backgrounds?', answer: 'Yes. Switch among light, dark, and checkerboard preview backgrounds to inspect transparent areas and contrast.' },
+  { question: 'Can I copy a CSS data URI?', answer: 'Yes. Copy the optimized SVG or a CSS url() value containing an encoded data:image/svg+xml URI.' },
+  { question: 'Is my SVG uploaded or modified on a server?', answer: 'No. Optimization and preview happen locally in your browser. Keep your original asset and review the optimized output before replacing it.' },
+];
+const guide = `SVG is a text-based vector format that can describe icons, illustrations, charts, and interface assets at many display sizes. The optimizer accepts pasted SVG markup and runs the browser-compatible SVGO build locally. Its default optimization plugins can remove redundant metadata, simplify attributes and whitespace, and compress compatible shapes. Multipass mode allows later passes to benefit from earlier simplifications. The tool shows original and optimized sizes in UTF-8 bytes and calculates the percentage saved; a negative percentage means the selected optimizations made this input larger rather than smaller.
+
+The original byte count is measured from the exact text currently in the source field, including whitespace and line endings represented by the browser. The optimized count uses the generated output. These measurements describe the text payload only; they do not include HTTP compression, response headers, cache behavior, or a surrounding HTML document. Compare the final deployed asset through the same compression and CDN pipeline used by your application when evaluating transfer size. A very small SVG can also be slower to maintain if aggressive simplification makes it difficult to review, so keep readability and editability in mind.
+
+Use the preview background selector to inspect transparent regions against light, dark, and checkerboard surfaces. This can reveal white paths that disappear on a white page or dark paths that disappear in a dark theme. The preview is displayed as an image, keeping the pasted vector from becoming page markup. Download the optimized SVG when you need a standalone asset. Copy SVG is useful for source files, while the CSS data URI option percent-encodes the optimized markup inside a url() value for use in a stylesheet. Data URIs can make stylesheets larger and harder to cache independently, so compare them with external asset files before choosing.
+
+SVG is an active document format and can contain features that need careful handling. This tool does not fetch external resources or upload input, and the preview uses an image context. Nevertheless, review optimized markup before embedding it inline in a page, accepting SVG from an untrusted source, or applying it to a production stylesheet. Confirm that scripts, event handlers, external references, filters, fonts, accessibility labels, and animation behave as expected in the target browsers. SVGO options and plugin defaults can change between library releases; inspect the resulting markup rather than assuming every construct is preserved exactly.
+
+Keep the original file under version control before replacing an asset. Compare visual output at the real rendered size, test high-density and responsive layouts, and verify that viewBox dimensions and accessible title or description elements still match the use case. Optimization is a build aid, not a substitute for content review or browser testing. All parsing, optimization, size reporting, data URI creation, and preview updates run in the current tab. The SVG text is not posted to an API; clear sensitive internal diagrams before leaving a shared device.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>SVG Optimizer &amp; CSS Data URI Converter</h1>
+  <p class="muted">Minify vector markup, inspect byte savings, and preview transparency locally.</p>
+  <p class="privacy-note">SVGO runs in this browser — no SVG upload.</p>
+  <SvgOptimizer client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the SVG optimizer and CSS data URI converter" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

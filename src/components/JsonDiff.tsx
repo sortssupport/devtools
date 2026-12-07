@@ -32,7 +32,7 @@ export default function JsonDiff() {
   }, [a, b, normalize, mode]);
 
   return (
-    <div className="panel" style={{ padding: 16 }}>
+    <div className="panel tool-workspace">
       <div className="toolbar">
         <div className="toolbar-group">
           <label>Comparison

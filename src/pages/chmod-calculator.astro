@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ChmodCalculator from '../components/ChmodCalculator';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Linux Chmod Calculator: Octal & Symbolic Modes';
+const description = 'Calculate Linux file permissions with an interactive owner, group, and public matrix. Convert octal and symbolic modes and copy chmod commands.';
+const url = 'https://devtools.sortstooltech.com/chmod-calculator';
+const faq = [
+  { question: 'How do I convert 755 into symbolic permissions?', answer: 'Octal 755 maps to -rwxr-xr-x: owner has read, write, execute; group and public have read and execute.' },
+  { question: 'What do the octal digits represent?', answer: 'The digits are owner, group, and public. Read is 4, write is 2, and execute is 1; add the selected values for each digit.' },
+  { question: 'Does the calculator change file permissions?', answer: 'No. It only creates a chmod command as text. You decide whether and where to run it.' },
+  { question: 'Does this cover special permission bits?', answer: 'This matrix covers the basic read, write, and execute bits only. Setuid, setgid, sticky bits, ACLs, and filesystem behavior need separate review.' },
+];
+const guide = `Linux file permissions control which users may read, modify, or execute a file. The chmod calculator represents the basic permission bits for three classes: owner, group, and public, also called others. Use the matrix to select read, write, and execute independently, or enter a three-digit octal mode to update the same checkboxes. The symbolic result uses the familiar leading file-type marker followed by three permission triplets. The generated command is shown as text and is never executed by this page.
+
+Each octal digit is the sum of its enabled bits: read has value 4, write has value 2, and execute has value 1. A digit of 7 therefore enables all three permissions, 5 enables read and execute, 6 enables read and write, and 0 grants none. The three positions correspond to owner, group, and public. For example, 755 means the owner can read, write, and execute while group members and other users can read and execute. Mode 644 gives the owner read and write access and gives the other classes read access. Mode 600 restricts basic access to the owner.
+
+The symbolic representation helps explain each bit directly. The first three characters describe the owner, the next three the group, and the final three public users. A dash means that permission is absent. The initial dash indicates an ordinary file in the common symbolic display; directories are usually shown with a leading d by system tools. This calculator displays the basic mode and does not infer a directory or special file type from the path field. Execute permission on a directory has traversal semantics, which differ from executing a regular program, so interpret the matrix in the context of the target.
+
+Enter a path to produce a command with the selected octal mode. Paths are shell-quoted in the displayed command so spaces and quote characters are less likely to be split into separate arguments. The command includes an option terminator before the path to reduce ambiguity when a path begins with a dash. Review the destination, confirm the current owner and group, and inspect existing permissions before running it. Recursive permission changes can affect many files and may break application access or expose data; add recursive flags deliberately and only after checking the exact target.
+
+This tool covers only the classic owner/group/public bits. It does not model setuid, setgid, the sticky bit, POSIX access-control lists, umask, mount options, network filesystem behavior, or operating-system policy. A mode that appears permissive in octal may still be constrained by ACLs or security modules, while a mode that appears restrictive may not remove inherited access. Use least privilege, test on a non-production example, and follow your change-control process. Conversion happens locally in the browser; no file path is opened and no chmod command is sent to a server.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Linux Chmod Permissions Calculator</h1>
+  <p class="muted">Sync read, write, and execute bits with octal and symbolic permissions.</p>
+  <p class="privacy-note">Permission calculator only — no command is run.</p>
+  <ChmodCalculator client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the Linux chmod permissions calculator" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

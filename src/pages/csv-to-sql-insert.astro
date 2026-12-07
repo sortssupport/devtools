@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CsvToSqlInsert from '../components/CsvToSqlInsert';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'CSV to SQL INSERT Statement Generator';
+const description = 'Convert CSV or Excel spreadsheet data into escaped SQL INSERT statements for PostgreSQL, MySQL, SQL Server, or SQLite in your browser.';
+const url = 'https://devtools.sortstooltech.com/csv-to-sql-insert';
+const faq = [
+  { question: 'Can I paste data directly from Excel or Google Sheets?', answer: 'Yes. The tool detects comma-separated CSV and tab-separated spreadsheet clipboard data automatically.' },
+  { question: 'How are empty cells represented?', answer: 'Enable Empty cells as NULL to generate SQL NULL; otherwise empty cells become an empty quoted string.' },
+  { question: 'Are SQL string values escaped?', answer: 'Yes. Values are quoted as strings and embedded single quotes are doubled. Identifiers are quoted for the selected dialect.' },
+  { question: 'Does this tool execute SQL or upload my data?', answer: 'No. It generates SQL text locally in the browser and never connects to a database or sends your data to a server.' },
+];
+const guide = `Use the CSV to SQL INSERT generator to turn a spreadsheet extract or CSV report into a reviewable SQL statement. Paste text copied from Excel or Google Sheets, or paste a comma-separated file fragment. Spreadsheet clipboard content is usually tab-separated, and CSV commonly uses commas with quoted fields. The parser detects the delimiter and respects standard quoted cells, including a comma inside a quoted name. Check the first few rows after pasting; regional exports may use semicolons or unusual quote rules that should be verified before producing statements.
+
+Enter the destination table name and select the database dialect. The generator quotes each table and column identifier using the selected dialect’s identifier syntax, and a dot-separated schema and table name is quoted as separate parts. This prevents spaces or reserved words in a name from being mistaken for SQL syntax, but it does not confirm that the table or columns exist. Use the first-row option when the pasted data begins with column headings. With that option disabled, generated names such as "column_1" are used and the first row is treated as data. Blank heading cells receive a numbered fallback name.
+
+Generated cell values are represented as SQL strings, not inferred numeric, date, boolean, or binary types. This preserves textual values such as identifiers with leading zeros. Embedded single quotes are escaped by doubling them, the standard representation for SQL string literals. If Empty cells as NULL is enabled, empty or whitespace-only cells become the SQL NULL value; otherwise an empty cell is emitted as an empty string. A cell containing visible text such as "NULL" remains that text. These distinctions matter because NULL means unknown or absent, while an empty string is a present value with no characters. If your source contains embedded newlines inside quoted fields, verify the detected rows against the spreadsheet before continuing.
+
+The output groups rows into a multi-row INSERT statement. Review the chosen dialect’s quoted identifiers, column order, row count, and null behavior before copying. The generator does not inspect a live schema, calculate constraints, convert types, or verify foreign keys. A destination may require different column names, defaults, date formats, or special handling for JSON and binary values. Keep a clean copy of the input and test with a small transaction or staging table before using a larger statement.
+
+Treat generated SQL as a starting point for a database workflow, not as permission to execute it. Confirm the target database and table, review every row, and follow your team’s migration, change-control, backup, and transaction procedures. For application code, use parameterized statements rather than building SQL by concatenating data. This page only produces SQL text and never connects to your database. Parsing, quoting, delimiter detection, and statement generation happen locally in the current browser tab.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>CSV / Excel to SQL INSERT Generator</h1>
+  <p class="muted">Generate dialect-aware INSERT statements from CSV or spreadsheet data.</p>
+  <p class="privacy-note">Your dataset stays local — no database connection or upload.</p>
+  <CsvToSqlInsert client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the CSV to SQL INSERT generator" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

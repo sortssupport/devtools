@@ -272,7 +272,7 @@ export default function CodeFormatter({ language }: Props) {
 
   const label = language === 'javascript' ? 'JavaScript' : language.toUpperCase();
   return (
-    <div className="panel" style={{ padding: 16, display: 'grid', gap: 12 }}>
+    <div className="panel tool-workspace" style={{ display: 'grid', gap: 12 }}>
       <label>Indentation
         <select className="field-input" value={indent} onChange={(event) => setIndent(Number(event.target.value))}>
           <option value={2}>2 spaces</option><option value={4}>4 spaces</option>

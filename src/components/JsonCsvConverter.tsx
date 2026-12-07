@@ -53,7 +53,7 @@ export default function JsonCsvConverter() {
   };
 
   return (
-    <div className="panel" style={{ padding: 16, display: 'grid', gap: 12 }}>
+    <div className="panel tool-workspace" style={{ display: 'grid', gap: 12 }}>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <label>Direction
           <select className="field-input" value={direction} onChange={(event) => setDirection(event.target.value as typeof direction)}>

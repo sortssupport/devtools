@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import HttpStatusHeaders from '../components/HttpStatusHeaders';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'HTTP Header Inspector & Status Code Lookup';
+const description = 'Inspect raw HTTP headers, explain Cache-Control, CSP, CORS, and Set-Cookie flags, and search common HTTP status codes locally in your browser.';
+const url = 'https://devtools.sortstooltech.com/http-status-headers';
+const faq = [
+  { question: 'Which HTTP headers does the inspector explain?', answer: 'It highlights Cache-Control directives, Content-Security-Policy directives, Access-Control CORS headers, and Set-Cookie attributes.' },
+  { question: 'Can I search HTTP status codes?', answer: 'Yes. Search by code, status name, or description across common informational, success, redirect, client-error, and server-error codes.' },
+  { question: 'Does the inspector fetch a website?', answer: 'No. Paste raw header text to parse it locally. The tool does not make requests to the URL mentioned in a header.' },
+  { question: 'Does it replace a security review?', answer: 'No. Explanations summarize common header behavior and do not validate a complete deployment, browser policy, or application configuration.' },
+];
+const guide = `HTTP headers carry metadata that affects caching, browser security, cross-origin access, content negotiation, and cookies. Paste a raw response or request header block into the inspector. It recognizes an optional HTTP status line and parses each following name-value pair without contacting the source host. The analysis focuses on Cache-Control, Content-Security-Policy, Access-Control headers, and Set-Cookie attributes because these are common sources of production surprises. Other header lines remain visible in the parsed list even when the tool has no specialized explanation for them.
+
+Cache-Control directives describe how a response may be stored and reused. max-age gives a freshness lifetime in seconds, while s-maxage applies to shared caches and takes precedence over max-age there. no-cache means a stored response must be revalidated before reuse; it does not mean that storage is forbidden. no-store is the directive intended to prevent storage. private prevents shared caches from storing a response, whereas public indicates that shared caching may be allowed when other rules permit it. Consider the request and response directives together, account for CDN behavior, and avoid placing personal or authorization-sensitive responses in shared caches without a deliberate policy.
+
+Content-Security-Policy limits which sources may provide scripts, styles, images, connections, frames, and other resources. A restrictive default-src can provide a fallback, while more specific directives such as script-src and connect-src define separate allowances. Nonces and hashes can permit specific inline scripts without allowing every inline script. object-src none and a narrow base-uri are common hardening choices, but a policy must match the application's real asset and integration requirements. The inspector explains directive names and values at a high level; it does not determine whether an origin is trustworthy or whether a policy can be bypassed.
+
+CORS headers tell browsers which origins may read a cross-origin response and whether methods, request headers, or credentials are allowed. Access-Control-Allow-Origin should not be confused with authentication or a server-side firewall. Credentialed requests require careful origin handling and cannot use a wildcard origin. Preflight request headers describe what the browser asks permission to send; allow headers describe the server's response. Review the browser's actual request and response, including the Vary header when origin-specific responses can be cached.
+
+Set-Cookie analysis calls out Secure, HttpOnly, SameSite, and attributes such as Path, Domain, Max-Age, and Expires. Secure restricts transmission to secure connections, HttpOnly prevents ordinary page scripts from reading the cookie, and SameSite affects cross-site sending behavior. These flags reduce particular risks but do not by themselves make a session secure. Confirm cookie scope, expiry, rotation, and application session handling against your deployment requirements. Status lookup covers common codes from 1xx through 5xx and can be filtered by number or wording. All parsing, explanations, and search run locally; validate decisions against current HTTP specifications and your browser's network panel before changing production headers.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>HTTP Header Inspector &amp; Status Code Lookup</h1>
+  <p class="muted">Explain security and caching headers, then search common status codes.</p>
+  <p class="privacy-note">Paste headers for local analysis — no remote request is made.</p>
+  <HttpStatusHeaders client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the HTTP header inspector and status code reference" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

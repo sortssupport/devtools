@@ -1,0 +1,35 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TimestampConverter from '../components/TimestampConverter';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Unix Epoch Timestamp Converter Online';
+const description = 'Convert Unix timestamps to UTC, local time, ISO 8601, and IST, convert dates back to epoch time, and batch-convert timestamps from logs.';
+const url = 'https://devtools.sortstooltech.com/timestamp-converter';
+const faq = [
+  { question: 'Does the converter support seconds and milliseconds?', answer: 'Yes. Choose seconds or milliseconds, or use Auto-detect, which interprets typical 10-digit epoch values as seconds and 13-digit values as milliseconds.' },
+  { question: 'Which time zones are shown?', answer: 'The result includes UTC, the browser’s local time zone, ISO 8601, and Indian Standard Time (Asia/Kolkata).' },
+  { question: 'How does batch mode find timestamps in logs?', answer: 'Batch mode extracts 10-digit and 13-digit numeric sequences from pasted text and converts each match locally.' },
+  { question: 'Does the tool send timestamps to a server?', answer: 'No. Timestamp parsing and date formatting use browser APIs and run only in your current tab.' },
+];
+const guide = `Unix epoch timestamps count elapsed time from 1970-01-01 at 00:00:00 UTC. Systems commonly log this count in seconds, while JavaScript and many APIs use milliseconds. A typical seconds value has ten digits and a typical millisecond value has thirteen. Paste a number into the single-conversion field and use Auto-detect for common contemporary values, or select the unit explicitly when you know the source format. Explicit units are safer for historical dates, test fixtures, and values near the boundary between digit lengths.
+
+The converter presents the same instant in UTC, the browser’s local time zone, ISO 8601, and India Standard Time. UTC is useful for comparing logs from servers in different regions; local time matches the workstation’s configured zone; ISO 8601 is convenient for APIs and structured records; IST uses the Asia/Kolkata time-zone database. Local display depends on the device’s time-zone setting, while IST and UTC are explicit. A date near midnight can therefore show a different calendar day across zones without representing a different instant.
+
+To convert a human date back to epoch time, select a value in the date and time field. The browser interprets this field as local time, then the tool displays epoch seconds, milliseconds, and the equivalent ISO value. Confirm the machine’s zone before using this result to annotate a production incident or compare against a UTC-based system. Daylight-saving transitions can make some local wall-clock times ambiguous or invalid in regions that observe them; for audit records, prefer a timestamp that includes an offset or an ISO value with a zone.
+
+Batch mode is intended for log excerpts containing timestamp-like numeric values. Paste the relevant lines and the converter finds 10-digit and 13-digit sequences, then provides ISO, UTC, and local representations in tab-separated rows. Review the extracted values before using the output. A numeric request ID or account number with the same length can also match, and timestamps with decimal fractions or nonstandard precision may need manual conversion. The batch tool does not infer a column name or validate a log’s schema.
+
+The current timestamp display updates once per second and offers separate copy buttons for seconds and milliseconds. Use milliseconds when the consuming system expects JavaScript-style values; use seconds for Unix command-line tools and many monitoring systems. Negative values represent times before the epoch and are supported by the browser date implementation, but extremely large values may fall outside its representable range. Leap seconds are not represented as distinct JavaScript timestamps.
+
+When investigating a time discrepancy, preserve the original numeric value, note its documented unit and zone, and compare the ISO output with the source system’s display. Avoid rounding milliseconds unless the receiver requires seconds. Copy only the result you need and test it against a known event before changing incident timelines. All parsing, conversion, batch matching, and time-zone formatting happen in this tab; logs and timestamps are not uploaded to DevTools.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>Unix Epoch Timestamp &amp; Timezone Converter</h1>
+  <p class="muted">Convert seconds or milliseconds to readable dates, or translate dates back into epoch time.</p>
+  <p class="privacy-note">Timestamps and logs stay in this browser.</p>
+  <TimestampConverter client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the Unix timestamp and timezone converter" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

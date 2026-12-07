@@ -22,7 +22,7 @@ export default function YamlJsonConverter() {
   };
 
   return (
-    <div className="panel" style={{ padding: 16, display: 'grid', gap: 12 }}>
+    <div className="panel tool-workspace" style={{ display: 'grid', gap: 12 }}>
       <textarea className="field-input code" aria-label="YAML or JSON input" rows={10} value={source} onChange={(event) => setSource(event.target.value)} />
       <div className="toolbar">
         <button className="btn" type="button" onClick={() => convert('yaml-to-json')}>YAML to JSON</button>

@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CurlToCode from '../components/CurlToCode';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'cURL to Fetch, Axios & Python Converter';
+const description = 'Convert plain cURL commands into JavaScript fetch, Axios, or Python requests snippets. Parse headers, methods, bodies, and basic auth locally.';
+const url = 'https://devtools.sortstooltech.com/curl-to-code';
+const faq = [
+  { question: 'Which cURL options are supported?', answer: 'The parser supports URLs, -H/--header, -X/--request, -d/--data, --data-raw, --data-binary, and -u/--user basic authentication, plus common transfer flags.' },
+  { question: 'Does the converter run the cURL command?', answer: 'No. It tokenizes the pasted text and generates code only. It never executes a shell command or sends an HTTP request.' },
+  { question: 'Can I convert a command that reads a body from a file?', answer: 'File references such as -d @payload.json are not read. Paste the body text directly so the tool does not access your filesystem.' },
+  { question: 'Are credentials sent to a server?', answer: 'No. Basic-auth values are converted locally into an Authorization header in the generated snippets and remain in this browser tab.' },
+];
+const guide = `A cURL to code converter is useful when an API example arrives as a terminal command but needs to be adapted for an application or test. Paste one plain cURL command into the editor and select JavaScript fetch, Axios, or Python requests. The parser reads shell-style single and double quotes, escaped spaces, and line continuations, then displays the detected method, URL, headers, body, and generated snippet. It handles common header, method, data, and basic-auth flags without making a network request. The input is parsed as text; it is never passed to a shell, child process, or HTTP client.
+
+The supported header forms are -H and --header, followed by a quoted name and value separated by a colon. Repeated headers with the same name are combined in the generated header object, using a semicolon for Cookie and a comma for other fields; inspect repeated values carefully when the server expects another convention. Method overrides use -X or --request. When a data option is present and no method is specified, the converter follows cURL's common POST convention. The supported data forms include --data, --data-raw, and --data-binary. These options can have subtly different encoding behavior in cURL; the generated clients receive the literal text represented in the command, so compare the request body with the API's expected encoding.
+
+Basic authentication uses -u or --user with a username and password separated by a colon. The converter produces a Basic Authorization value locally. Credentials therefore appear in the generated source and could be exposed if you copy that source into a public issue or commit it to a repository. Use environment variables or a secret manager in real applications instead of hard-coding credentials. If the command already contains an Authorization header, that explicit header is preserved and the -u value is not added as a second authorization value. Treat generated snippets as sensitive whenever the original command contains a token, password, or private host.
+
+The output uses a generic fetch request with a method, headers, and optional body. The Axios tab imports the package and creates a request configuration; the Python tab uses requests.request with matching method, URL, headers, and data. Install Axios or the Python requests library in the destination project before running those examples. Response parsing, retries, timeouts, error handling, TLS verification, and pagination are not inferred from the source command, so add the controls required by your application. A response body is displayed as text in the fetch sample; change it to JSON parsing only when the server actually returns JSON.
+
+Some cURL options depend on files, shell expansion, certificates, proxies, or transfer behavior that does not map directly to these clients. Unknown flags produce an explicit parser message instead of being silently omitted. File-body references are rejected because a browser page should not read a path from your computer. Shell operators and command substitution are also rejected; paste a single command without pipes, redirects, or chained commands. Validate the output against a harmless development endpoint, compare headers and body bytes, and then add production authentication and error handling through your team's normal review process.`;
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+  <h1>cURL to Fetch, Axios &amp; Python Converter</h1>
+  <p class="muted">Turn a plain cURL request into reusable client code without executing it.</p>
+  <p class="privacy-note">Commands are parsed locally — no shell or HTTP request is run.</p>
+  <CurlToCode client:load />
+  <AdSlot position="below-tool" />
+  <ToolGuide title="the cURL to code converter" description={description} faq={faq} guide={guide} customGuide />
+</ToolLayout>

@@ -33,7 +33,7 @@ export default function MarkdownEditor() {
   }, [markdown]);
 
   return (
-    <div className="panel" style={{ padding: 16, display: 'grid', gap: 12 }}>
+    <div className="panel tool-workspace" style={{ display: 'grid', gap: 12 }}>
       <div className="muted" aria-live="polite">{words} words · {markdown.length} characters</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 12 }}>
         <label>Markdown
