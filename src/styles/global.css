@@ -895,9 +895,29 @@ html.dark .theme-moon {
   top: 56px;
   align-self: start;
   height: calc(100vh - 56px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   border-right: 1px solid var(--line);
   background: var(--panel);
+  scrollbar-color: var(--line-strong) var(--bg-subtle);
+}
+
+.desktop-sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.desktop-sidebar::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+
+.desktop-sidebar::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg-subtle);
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.desktop-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
 
 .sidebar-nav {
