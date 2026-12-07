@@ -1423,11 +1423,12 @@ html.dark .tool-card:hover {
     position: fixed !important;
     z-index: 70;
     top: 56px;
-    bottom: 0;
+    bottom: auto;
     left: 0;
     display: block !important;
     width: min(290px, 86vw);
-    height: auto !important;
+    height: calc(100vh - 56px) !important;
+    height: calc(100dvh - 56px) !important;
     background: var(--panel);
     box-shadow: 12px 0 30px rgba(0, 0, 0, 0.16);
   }
