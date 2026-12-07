@@ -130,7 +130,7 @@ Copy `.env.example` to `.env` for local configuration, or set these in your host
 
 | Variable | Description |
 | --- | --- |
-| `PUBLIC_SITE_URL` | Canonical production URL (defaults to `https://devtools.sortstooltech.com`) |
+| `PUBLIC_SITE_URL` | Canonical production URL (defaults to `https://devtools.sortstoolstack.in`) |
 | `PUBLIC_ADSENSE_CLIENT_ID` | Google AdSense publisher ID (`ca-pub-...`) |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics beacon token |
 | `PUBLIC_GA4_ID` | Google Analytics 4 measurement ID (`G-...`) |
@@ -161,7 +161,7 @@ npm run build
 npx wrangler pages deploy dist --project-name devtools-sortstooltech
 ```
 
-Configure `devtools.sortstooltech.com` as a custom domain on the Cloudflare Pages project before relying on its canonical URLs. In Cloudflare DNS, add a CNAME named `devtools` pointing to `devtools-sortstooltech.pages.dev`; follow Cloudflare's Pages custom-domain instructions and verify HTTPS.
+Configure `devtools.sortstoolstack.in` as a custom domain on the Cloudflare Pages project before relying on its canonical URLs. In Cloudflare DNS, add a CNAME named `devtools` pointing to `devtools-sortstooltech.pages.dev`; follow Cloudflare's Pages custom-domain instructions and verify HTTPS.
 
 The GitHub repository is `https://github.com/sortssupport/devtools`.
 

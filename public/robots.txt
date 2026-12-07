@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devtools.sortstooltech.com/sitemap-index.xml
+Sitemap: https://devtools.sortstoolstack.in/sitemap-index.xml

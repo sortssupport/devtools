@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site = process.env.PUBLIC_SITE_URL || 'https://devtools.sortstooltech.com';
+const site = process.env.PUBLIC_SITE_URL || 'https://devtools.sortstoolstack.in';
 
 // https://astro.build/config
 export default defineConfig({

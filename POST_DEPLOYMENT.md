@@ -8,7 +8,7 @@
 3. Connect `sortssupport/devtools` and create/select the Pages project `devtools-sortstooltech`.
 4. Set build command `npm run build` and output directory `dist`.
 5. Set Node 22 or current LTS and deploy.
-6. Add `devtools.sortstooltech.com` under Pages > Custom domains and verify HTTPS.
+6. Add `devtools.sortstoolstack.in` under Pages > Custom domains and verify HTTPS.
 
 ### Wrangler CLI
 ```powershell
@@ -22,10 +22,10 @@ If the project does not exist, create it in Cloudflare Dashboard > Workers & Pag
 
 ## 2. Custom domain
 
-1. Add `devtools.sortstooltech.com` in Cloudflare Pages > Custom domains.
+1. Add `devtools.sortstoolstack.in` in Cloudflare Pages > Custom domains.
 2. In Cloudflare DNS, create a CNAME record named `devtools` targeting `devtools-sortstooltech.pages.dev`; then follow any additional records Cloudflare requests.
 3. Confirm Universal SSL is active and HTTPS works.
-4. Keep `PUBLIC_SITE_URL=https://devtools.sortstooltech.com` and redeploy after verifying DNS.
+4. Keep `PUBLIC_SITE_URL=https://devtools.sortstoolstack.in` and redeploy after verifying DNS.
 
 ## 3. Configure IDs
 
@@ -40,14 +40,14 @@ If the project does not exist, create it in Cloudflare Dashboard > Workers & Pag
 ## 4. Submit to search engines
 
 ### Google Search Console
-1. Add the URL-prefix property for `https://devtools.sortstooltech.com/`.
+1. Add the URL-prefix property for `https://devtools.sortstoolstack.in/`.
 2. Verify with DNS TXT or Cloudflare integration.
 3. Open Sitemaps and submit `sitemap-index.xml`.
 4. Request indexing for the homepage and primary tool routes.
 
 ### Bing Webmaster Tools
-1. Add and verify `https://devtools.sortstooltech.com/`.
-2. Submit `https://devtools.sortstooltech.com/sitemap-index.xml`.
+1. Add and verify `https://devtools.sortstoolstack.in/`.
+2. Submit `https://devtools.sortstoolstack.in/sitemap-index.xml`.
 3. Import existing Google Search Console properties where available.
 
 ## 5. Enable analytics
