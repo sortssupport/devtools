@@ -4,7 +4,6 @@ import {
   Binary,
   BookOpenText,
   Braces,
-  CaseSensitive,
   Clock3,
   Code,
   CodeXml,
@@ -25,9 +24,10 @@ import {
   TextSearch,
   Workflow,
 } from 'lucide-react';
+import { toolGroups } from '../data/toolCatalog';
 
-const title = 'Developer Tools | DevTools';
-const description = 'Free browser-based JSON, code formatting, conversion, security, and text tools. Private client-side processing with no uploads.';
+const title = 'Developer, SEO & Writing Tools | DevTools';
+const description = 'Free browser-based developer, SEO, website, text, and writing tools. Create, analyze, and convert content privately in your browser.';
 const url = 'https://devtools.sortstoolstack.in';
 const groups = [
   {
@@ -92,25 +92,23 @@ const groups = [
       { title: 'HTTP Header Inspector', href: '/http-status-headers', desc: 'Explain HTTP headers and search common status codes.', icon: Shield, tone: 'violet' },
     ],
   },
-  {
-    title: 'Text & Generators',
-    tools: [
-      { title: 'Text Case & Slug Generator', href: '/text-case-slug-generator', desc: 'Convert text to code naming styles and URL slugs.', icon: CaseSensitive, tone: 'orange' },
-    ],
-  },
+  ...toolGroups.map((group) => ({
+    title: group.name,
+    tools: group.tools.map((tool) => ({ title: tool.name, href: tool.path, desc: tool.desc, icon: tool.icon, tone: 'indigo' })),
+  })),
 ];
 const faq = [
-  { question: 'Does DevTools upload my data?', answer: 'No. The listed utilities process input in the browser and do not send tool contents to an application server.' },
-  { question: 'Which developer workflows are supported?', answer: 'The site includes JSON and data conversion, code formatting, SQL, encoding, token inspection, regex testing, Markdown editing, and diff tools.' },
+  { question: 'Does DevTools upload my data?', answer: 'Most tool inputs are processed in the browser and are not sent to a DevTools application server. Optional URL fetches and browser speech recognition depend on the target site or browser provider.' },
+  { question: 'Which workflows are supported?', answer: 'The site includes developer utilities, SEO and website audits, text and writing tools, data converters, formatters, and browser-based editors.' },
   { question: 'Are the tools free to use?', answer: 'Yes. The browser-based utilities are provided free to use without an account.' },
   { question: 'Can I use a result in production directly?', answer: 'Review output and test it in the target parser, compiler, database, or runtime before shipping.' },
 ];
 ---
 <ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
   <section class="home-hero">
-    <span class="privacy-pill"><ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />100% Client-Side — Zero Server Uploads</span>
-    <h1>Developer tools, without the busywork.</h1>
-    <p>Format data, inspect tokens, test code, and convert files with fast tools that run privately in your browser.</p>
+    <span class="privacy-pill"><ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />Browser-based tools — no app-server uploads</span>
+    <h1>Developer, SEO, and writing tools — without the busywork.</h1>
+    <p>Format data, improve websites, write and analyze text with fast tools that run privately in your browser.</p>
     <label class="hero-search-wrap">
       <ScanSearch size={18} aria-hidden="true" />
       <span class="sr-only">Filter developer tools</span>
@@ -141,7 +139,7 @@ const faq = [
 
   <section class="panel home-info">
     <h2>Privacy by design</h2>
-    <p>DevTools by <a href="https://sortstoolstack.in">SortsToolTech</a> is statically generated and served as portable assets at the CDN edge. Parsing, comparison, encoding, diagram rendering, hashing, and scheduling calculations run in your browser. The application does not maintain an account, database, or server-side upload endpoint.</p>
+    <p>DevTools by <a href="https://sortstoolstack.in">SortsToolTech</a> is statically generated and served as portable assets at the CDN edge. Most parsing, comparison, writing, encoding, and analysis run in your browser. Optional URL fetches contact the URL you enter, and browser speech recognition may use the browser provider. The application does not maintain an account, database, or server-side upload endpoint.</p>
   </section>
   <section class="panel home-info">
     <h2>Frequently asked questions</h2>

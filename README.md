@@ -1,6 +1,6 @@
 # DevTools by SortsToolTech
 
-A privacy-first, 100% client-side developer utility workbench built with **Astro 5**, **React 19** islands, **TypeScript**, and **Tailwind CSS v4**. Every parser, validator, encoder, diff, and schedule calculation runs locally in the browser—no user data is ever uploaded or stored on a server.
+A privacy-first developer utility workbench built with **Astro 5**, **React 19** islands, **TypeScript**, and **Tailwind CSS v4**. Most tool processing runs locally in the browser. Optional URL fetches contact the URL you enter, and browser speech recognition may use the browser provider; DevTools does not provide a server-side user-content upload endpoint.
 
 ---
 
@@ -19,6 +19,26 @@ A privacy-first, 100% client-side developer utility workbench built with **Astro
 Additional static pages: `/about`, `/privacy-policy`, `/terms`, and `/contact`.
 
 Additional client-side tools: `/xml-formatter`, `/html-formatter`, `/css-minifier`, `/js-minifier`, `/sql-formatter`, `/yaml-to-json`, `/json-to-csv`, and `/markdown-editor`.
+
+### SEO & Website Tools
+
+- `/meta-tag-generator` — Create page metadata and preview a search snippet.
+- `/meta-tag-analyzer` — Audit pasted page HTML or a CORS-enabled URL.
+- `/xml-sitemap-generator` and `/xml-sitemap-validator` — Create or validate sitemap XML.
+- `/robots-txt-generator` — Compose crawler directives and download robots.txt.
+- `/schema-markup-generator` — Generate JSON-LD for common Schema.org types.
+- `/open-graph-generator` — Create social-sharing tags and preview a card.
+- `/keyword-density-checker` and `/website-word-counter` — Inspect text and page content.
+- `/text-case-slug-generator` — Existing case/slug route, upgraded with bulk slug options.
+- `/broken-link-checker` and `/website-speed-checker` — Inspect page markup and browser-accessible resources.
+
+### Text & Writing Tools
+
+- `/word-counter`, `/character-counter`, `/sentence-counter`, and `/reading-time-calculator`
+- `/case-converter`, `/text-diff-checker`, `/duplicate-line-remover`, `/text-repeater`, and `/text-reverser`
+- `/grammar-style-checker`, `/typing-speed-test`, and `/speech-to-text`
+
+Tool metadata and category navigation for these routes are maintained in `src/data/toolCatalog.ts`; the shared static route is `src/pages/[tool].astro`.
 
 ---
 
@@ -56,6 +76,8 @@ devtools/
 ├── src/
 │   ├── components/
 │   │   ├── AdSlot.astro        # Dev preview / production AdSense slot wrapper
+│   │   ├── SeoWebsiteTools.tsx # Browser-based SEO and website utilities
+│   │   ├── TextWritingTools.tsx # Browser-based text and writing utilities
 │   │   ├── Base64HashEncoder.tsx
 │   │   ├── CopyButton.tsx      # Shared clipboard copy button with feedback
 │   │   ├── CronGenerator.tsx
@@ -69,7 +91,10 @@ devtools/
 │   │   └── analytics.ts        # GA4 custom event helper (tool_used, copy_output, download_file)
 │   ├── layouts/
 │   │   └── ToolLayout.astro    # Shared shell: header, sidebar, search modal, theme toggle, footer
+│   ├── data/
+│   │   └── toolCatalog.ts      # SEO/text tool metadata, FAQ, and navigation groups
 │   ├── pages/
+│   │   ├── [tool].astro        # Static SEO/text tool routes
 │   │   ├── index.astro
 │   │   ├── json-formatter.astro
 │   │   ├── json-diff.astro
@@ -140,7 +165,7 @@ Copy `.env.example` to `.env` for local configuration, or set these in your host
 ## Analytics & Advertising
 
 - **Analytics**: `src/components/analytics.ts` emits `tool_used`, `copy_output`, and `download_file` events to `gtag` when `PUBLIC_GA4_ID` is configured.
-- **Advertising**: `src/components/AdSlot.astro` renders subtle placeholder boxes in development (`import.meta.env.DEV`) and Google AdSense `<ins class="adsbygoogle">` units in production when `PUBLIC_ADSENSE_CLIENT_ID` is set. Update `public/ads.txt` with your publisher ID before production launch.
+- **Advertising**: `src/components/AdSlot.astro` renders a development preview only when the corresponding client and slot IDs are configured, and production AdSense units when configured. It emits no empty ad placeholder when environment variables are unset. Update `public/ads.txt` with your publisher ID before production launch.
 
 ---
 

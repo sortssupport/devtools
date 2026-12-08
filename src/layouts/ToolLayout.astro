@@ -24,8 +24,8 @@ import {
   Shield,
   Terminal,
   TextSearch,
-  CaseSensitive,
 } from 'lucide-react';
+import { toolGroups } from '../data/toolCatalog';
 
 interface Props {
   title: string;
@@ -103,12 +103,10 @@ const groups = [
       { name: 'HTTP Header Inspector', path: '/http-status-headers', icon: Shield },
     ],
   },
-  {
-    name: 'Text & Generators',
-    tools: [
-      { name: 'Text Case & Slug Generator', path: '/text-case-slug-generator', icon: CaseSensitive },
-    ],
-  },
+  ...toolGroups.map((group) => ({
+    name: group.name,
+    tools: group.tools.map((tool) => ({ name: tool.name, path: tool.path, icon: tool.icon, description: tool.desc, category: group.name })),
+  })),
 ];
 const tools = groups.flatMap((group) => group.tools);
 const quickLinks = [
@@ -119,6 +117,8 @@ const quickLinks = [
   { name: 'Cron', path: '/cron-expression-generator' },
   { name: 'SQL', path: '/sql-formatter' },
   { name: 'Diff', path: '/json-diff' },
+  { name: 'SEO Tools', path: '/meta-tag-generator' },
+  { name: 'Writing Tools', path: '/word-counter' },
 ];
 const footerGroups = [
   { name: 'JSON & Data', tools: groups[0].tools },
@@ -130,7 +130,8 @@ const footerGroups = [
   { name: 'Database & Support Tools', tools: groups[4].tools },
   { name: 'Frontend & Design', tools: groups[5].tools },
   { name: 'API & DevOps', tools: groups[6].tools },
-  { name: 'Text & Generators', tools: groups[7].tools },
+  { name: groups[7].name, tools: groups[7].tools },
+  { name: groups[8].name, tools: groups[8].tools },
 ];
 ---
 <!doctype html>
@@ -280,7 +281,7 @@ const footerGroups = [
     const render = (query) => {
       if (!results) return;
       const normalized = query.trim().toLowerCase();
-      const matches = tools.filter((tool) => tool.name.toLowerCase().includes(normalized));
+      const matches = tools.filter((tool) => [tool.name, tool.description, tool.category].filter(Boolean).join(' ').toLowerCase().includes(normalized));
       results.innerHTML = matches.map((tool) => `<a href="${tool.path}" class="search-result">${tool.name}<span>↗</span></a>`).join('');
       if (!matches.length) results.innerHTML = '<p class="search-empty">No tools found. Try another search.</p>';
     };

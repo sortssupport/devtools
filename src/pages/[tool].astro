@@ -1,0 +1,39 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ToolGuide from '../components/ToolGuide.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SeoWebsiteTools from '../components/SeoWebsiteTools';
+import TextWritingTools from '../components/TextWritingTools';
+import { toolDefinitions } from '../data/toolCatalog';
+
+export function getStaticPaths() {
+  return toolDefinitions.filter((tool) => !tool.existing).map((tool) => ({
+    params: { tool: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const canonical = `https://devtools.sortstoolstack.in/${tool.slug}`;
+const related = tool.related
+  .map((path) => {
+    const relatedTool = toolDefinitions.find((item) => `/${item.slug}` === path);
+    return relatedTool ? { path, name: relatedTool.name } : null;
+  })
+  .filter((item): item is { path: string; name: string } => item !== null);
+const guide = `${tool.instructions}\n\nExample: ${tool.example}\n\nFor reliable results, work from a saved copy of important content and verify output using the browser, crawler, editor, or production system that will consume it. This page runs its analysis locally unless a clearly labelled optional URL fetch is used; direct fetch availability depends on the target server’s CORS policy.`;
+---
+<ToolLayout title={tool.title} description={tool.description} canonical={canonical} url={canonical} faq={tool.faqs}>
+  <h1>{tool.heading}</h1>
+  <p class="muted">{tool.intro}</p>
+  <p class="privacy-note">Client-side processing by default — your pasted content is not uploaded.</p>
+  {tool.category === 'seo'
+    ? <SeoWebsiteTools client:load tool={tool} />
+    : <TextWritingTools client:load tool={tool} />}
+  <AdSlot position="below-tool" />
+  <ToolGuide title={tool.name} description={tool.intro} faq={tool.faqs} guide={guide} customGuide />
+  {related.length > 0 && <nav class="panel" aria-label="Related tools" style="padding:18px 22px;margin-top:18px">
+    <h2 style="margin-top:0">Related tools</h2>
+    <ul>{related.map((item) => <li><a href={item.path}>{item.name}</a></li>)}</ul>
+  </nav>}
+</ToolLayout>
