@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SeoSchema from '../components/SeoSchema.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { ecosystemApps } from '../data/ecosystemApps';
 import {
   Binary,
   BookOpenText,
@@ -144,6 +145,10 @@ const footerGroups = [
   <meta name="application-name" content="DevTools" />
   {adsense && <meta name="google-adsense-account" content={adsense} />}
   <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DevTools by SortsToolTech" />
   <meta property="og:title" content={title} />
@@ -165,7 +170,7 @@ const footerGroups = [
 <body>
   <header id="site-header" class="site-header">
     <a href="/" class="brand-logo" aria-label="DevTools by SortsToolTech home">
-      <span class="brand-mark" aria-hidden="true"><Braces size={18} strokeWidth={2.2} /></span>
+      <img class="brand-mark" src="/devtools-logo.webp" alt="" width="34" height="34" decoding="async" />
       <span class="brand-name">DevTools</span>
       <span class="brand-byline">by SortsToolTech</span>
     </a>
@@ -238,6 +243,16 @@ const footerGroups = [
             <a href="/terms" class="footer-link">Terms of Service</a>
             <a href="/sitemap-index.xml" class="footer-link">Sitemap</a>
           </div>
+          <div class="footer-col">
+            <h2>SortsToolStack Network</h2>
+            {ecosystemApps.map((app) => (
+              <a href={app.url} class="footer-link" target="_blank" rel="noopener">{app.name}</a>
+            ))}
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-copyright">© {new Date().getFullYear()} SortsToolTech. All rights reserved.</span>
+          <span class="footer-copyright">Questions or data requests? <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a></span>
         </div>
       </footer>
     </main>

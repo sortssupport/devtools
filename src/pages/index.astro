@@ -4,6 +4,7 @@ import {
   Binary,
   BookOpenText,
   Braces,
+  ArrowUpRight,
   Clock3,
   Code,
   CodeXml,
@@ -25,6 +26,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { toolGroups } from '../data/toolCatalog';
+import { ecosystemApps } from '../data/ecosystemApps';
 
 const title = 'Developer, SEO & Writing Tools | DevTools';
 const description = 'Free browser-based developer, SEO, website, text, and writing tools. Create, analyze, and convert content privately in your browser.';
@@ -103,6 +105,12 @@ const faq = [
   { question: 'Are the tools free to use?', answer: 'Yes. The browser-based utilities are provided free to use without an account.' },
   { question: 'Can I use a result in production directly?', answer: 'Review output and test it in the target parser, compiler, database, or runtime before shipping.' },
 ];
+const ecosystemIcons = {
+  hub: Braces,
+  image: Image,
+  creator: Workflow,
+  documents: FileSpreadsheet,
+};
 ---
 <ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
   <section class="home-hero">
@@ -144,6 +152,33 @@ const faq = [
   <section class="panel home-info">
     <h2>Frequently asked questions</h2>
     {faq.map((item) => <details style="margin:8px 0"><summary>{item.question}</summary><p class="muted">{item.answer}</p></details>)}
+  </section>
+  <section class="ecosystem-section" aria-labelledby="ecosystem-heading">
+    <div class="ecosystem-section-heading">
+      <div>
+        <span class="section-eyebrow">SortsToolStack Network</span>
+        <h2 id="ecosystem-heading">Explore Our Other Free Tool Suites</h2>
+      </div>
+      <p>More focused, browser-based tools from across the SortsToolStack ecosystem.</p>
+    </div>
+    <div class="ecosystem-grid">
+      {ecosystemApps.map((app) => {
+        const Icon = ecosystemIcons[app.icon];
+        return (
+          <a class="ecosystem-card" href={app.url} target="_blank" rel="noopener">
+            <div class="ecosystem-card-heading">
+              <span class="tool-icon"><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+              <div class="ecosystem-card-copy">
+                <span class="badge ecosystem-category">{app.category}</span>
+                <h3>{app.name}</h3>
+              </div>
+            </div>
+            <p>{app.description}</p>
+            <span class="ecosystem-cta">Open App <ArrowUpRight size={14} aria-hidden="true" /></span>
+          </a>
+        );
+      })}
+    </div>
   </section>
 </ToolLayout>
 
