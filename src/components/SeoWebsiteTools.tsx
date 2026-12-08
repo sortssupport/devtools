@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
 import type { ToolDefinition } from '../data/toolCatalog';
 
@@ -43,6 +43,8 @@ function MetaTagGenerator() {
   const [robots, setRobots] = useState('index, follow');
   const [author, setAuthor] = useState('');
   const [copied, setCopied] = useState(false);
+  const [titlePixels, setTitlePixels] = useState(0);
+  const [descriptionPixels, setDescriptionPixels] = useState(0);
   const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[character] ?? character);
@@ -54,8 +56,10 @@ function MetaTagGenerator() {
     context.font = font;
     return Math.round(context.measureText(value).width);
   };
-  const titlePixels = typeof document === 'undefined' ? 0 : pixels(title, '20px Arial');
-  const descriptionPixels = typeof document === 'undefined' ? 0 : pixels(description, '14px Arial');
+  useEffect(() => {
+    setTitlePixels(pixels(title, '20px Arial'));
+    setDescriptionPixels(pixels(description, '14px Arial'));
+  }, [title, description]);
   return <div className="panel tool-workspace" style={{ display: 'grid', gap: 14 }}>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 12 }}>
       <Field label={`Title (${title.length} chars · ~${titlePixels}px)`} value={title} onChange={setTitle} />
