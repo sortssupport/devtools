@@ -208,7 +208,7 @@ const seoTools: ToolDefinition[] = [
     heading: 'Broken Link Checker for HTML Pages',
     intro: 'Review anchors from supplied HTML and identify common link markup issues before publishing.',
     instructions: 'Paste page HTML and its base URL to resolve relative links. The local audit flags empty fragments, JavaScript links, duplicates, mixed HTTP content, and missing noopener on target-blank links. Optional HEAD/GET checks are limited by browser CORS and may be rate-limited; they are not a substitute for a crawler.',
-    example: '<a href="/contact">Contact</a> resolves against the base URL; <a href="#">Empty link</a> is flagged for review.',
+    example: '<a href="/contact/">Contact</a> resolves against the base URL; <a href="#">Empty link</a> is flagged for review.',
     related: ['/meta-tag-analyzer', '/website-word-counter', '/website-speed-checker'],
     category: 'seo',
     faqs: [

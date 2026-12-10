@@ -1,52 +1,67 @@
-# DevTools by SortsToolTech
+# DevTools by SORTS ToolStack
 
-DevTools is a free browser-based developer utility platform operated by SortsToolTech. Tools process user input locally in the browser; content entered into tool workspaces is not uploaded to an application server.
+DevTools is a free browser-based developer, website, SEO, and writing utility collection operated by SORTS ToolStack. Most tool processing runs locally in the browser; optional URL requests and browser speech recognition may involve external providers.
 
-## JSON & data
-- JSON Formatter, Validator and Minifier: https://devtools.sortstoolstack.in/json-formatter
-- JSON to TypeScript and SQL: https://devtools.sortstoolstack.in/json-to-typescript
-- JSON to CSV: https://devtools.sortstoolstack.in/json-to-csv
-- YAML to JSON: https://devtools.sortstoolstack.in/yaml-to-json
+## Developer tools
+- JSON Formatter and Minifier: https://devtools.sortstoolstack.in/json-formatter/
+- JSON to TypeScript and SQL: https://devtools.sortstoolstack.in/json-to-typescript/
+- JSON to CSV: https://devtools.sortstoolstack.in/json-to-csv/
+- YAML to JSON: https://devtools.sortstoolstack.in/yaml-to-json/
+- XML Formatter: https://devtools.sortstoolstack.in/xml-formatter/
+- HTML Formatter: https://devtools.sortstoolstack.in/html-formatter/
+- CSS Minifier: https://devtools.sortstoolstack.in/css-minifier/
+- JavaScript Minifier: https://devtools.sortstoolstack.in/js-minifier/
+- SQL Formatter: https://devtools.sortstoolstack.in/sql-formatter/
+- Base64, URL and Hash Encoder: https://devtools.sortstoolstack.in/base64-hash-encoder/
+- JWT Decoder: https://devtools.sortstoolstack.in/jwt-decoder/
+- Regex Tester: https://devtools.sortstoolstack.in/regex-tester/
+- Cron Expression Generator: https://devtools.sortstoolstack.in/cron-expression-generator/
+- JSON and Text Diff: https://devtools.sortstoolstack.in/json-diff/
+- Markdown Editor: https://devtools.sortstoolstack.in/markdown-editor/
+- Comma Delimiter Converter: https://devtools.sortstoolstack.in/comma-delimiter-converter/
+- List Compare and Deduplicate: https://devtools.sortstoolstack.in/list-compare-deduplicate/
+- Unix Timestamp Converter: https://devtools.sortstoolstack.in/timestamp-converter/
+- CSV to SQL INSERT: https://devtools.sortstoolstack.in/csv-to-sql-insert/
+- Log Extractor: https://devtools.sortstoolstack.in/log-extractor/
+- Color Converter and WCAG Contrast Checker: https://devtools.sortstoolstack.in/color-converter-contrast/
+- Mermaid Diagram Editor: https://devtools.sortstoolstack.in/mermaid-diagram-editor/
+- SVG Optimizer: https://devtools.sortstoolstack.in/svg-optimizer/
+- cURL to Code Converter: https://devtools.sortstoolstack.in/curl-to-code/
+- Linux Chmod Calculator: https://devtools.sortstoolstack.in/chmod-calculator/
+- Password and API Key Generator: https://devtools.sortstoolstack.in/password-api-key-generator/
+- HTTP Header Inspector: https://devtools.sortstoolstack.in/http-status-headers/
 
-## Code formatters and minifiers
-- XML Formatter and Validator: https://devtools.sortstoolstack.in/xml-formatter
-- HTML Formatter: https://devtools.sortstoolstack.in/html-formatter
-- CSS Minifier: https://devtools.sortstoolstack.in/css-minifier
-- JavaScript Minifier: https://devtools.sortstoolstack.in/js-minifier
-- SQL Formatter: https://devtools.sortstoolstack.in/sql-formatter
+## SEO and website tools
+- Meta Tag Generator: https://devtools.sortstoolstack.in/meta-tag-generator/
+- Meta Tag Analyzer: https://devtools.sortstoolstack.in/meta-tag-analyzer/
+- XML Sitemap Generator: https://devtools.sortstoolstack.in/xml-sitemap-generator/
+- XML Sitemap Validator: https://devtools.sortstoolstack.in/xml-sitemap-validator/
+- Robots.txt Generator: https://devtools.sortstoolstack.in/robots-txt-generator/
+- Schema Markup Generator: https://devtools.sortstoolstack.in/schema-markup-generator/
+- Open Graph Generator: https://devtools.sortstoolstack.in/open-graph-generator/
+- Keyword Density Checker: https://devtools.sortstoolstack.in/keyword-density-checker/
+- Website Word Counter: https://devtools.sortstoolstack.in/website-word-counter/
+- Broken Link Checker: https://devtools.sortstoolstack.in/broken-link-checker/
+- Website Speed Checker: https://devtools.sortstoolstack.in/website-speed-checker/
+- URL Slug Generator: https://devtools.sortstoolstack.in/text-case-slug-generator/
 
-## Encoders, security and testers
-- Base64, URL and Hash Encoder: https://devtools.sortstoolstack.in/base64-hash-encoder
-- JWT Decoder: https://devtools.sortstoolstack.in/jwt-decoder
-- Regex Tester: https://devtools.sortstoolstack.in/regex-tester
-- Cron Expression Generator: https://devtools.sortstoolstack.in/cron-expression-generator
+## Text and writing tools
+- Word Counter: https://devtools.sortstoolstack.in/word-counter/
+- Character Counter: https://devtools.sortstoolstack.in/character-counter/
+- Sentence Counter: https://devtools.sortstoolstack.in/sentence-counter/
+- Case Converter: https://devtools.sortstoolstack.in/case-converter/
+- Text Diff Checker: https://devtools.sortstoolstack.in/text-diff-checker/
+- Duplicate Line Remover: https://devtools.sortstoolstack.in/duplicate-line-remover/
+- Text Repeater: https://devtools.sortstoolstack.in/text-repeater/
+- Text Reverser: https://devtools.sortstoolstack.in/text-reverser/
+- Grammar and Style Checker: https://devtools.sortstoolstack.in/grammar-style-checker/
+- Reading Time Calculator: https://devtools.sortstoolstack.in/reading-time-calculator/
+- Typing Speed Test: https://devtools.sortstoolstack.in/typing-speed-test/
+- Speech to Text: https://devtools.sortstoolstack.in/speech-to-text/
 
-## Editors and diff
-- JSON and Text Diff: https://devtools.sortstoolstack.in/json-diff
-- Markdown Editor: https://devtools.sortstoolstack.in/markdown-editor
-
-## Database and support tools
-- Comma Delimiter and SQL IN Clause Converter: https://devtools.sortstoolstack.in/comma-delimiter-converter
-- List Deduplicator and Set Difference: https://devtools.sortstoolstack.in/list-compare-deduplicate
-- Unix Epoch Timestamp and Timezone Converter: https://devtools.sortstoolstack.in/timestamp-converter
-- CSV and Excel to SQL INSERT Generator: https://devtools.sortstoolstack.in/csv-to-sql-insert
-- Log Line Filter and Pattern Extractor: https://devtools.sortstoolstack.in/log-extractor
-
-## Frontend and design
-- Color Format Converter and WCAG Contrast Checker: https://devtools.sortstoolstack.in/color-converter-contrast
-- Mermaid Live Diagram Editor and SVG/PNG Exporter: https://devtools.sortstoolstack.in/mermaid-diagram-editor
-- SVG Optimizer and CSS Data URI Converter: https://devtools.sortstoolstack.in/svg-optimizer
-
-## API and DevOps
-- cURL to Fetch, Axios and Python Converter: https://devtools.sortstoolstack.in/curl-to-code
-- Linux Chmod Permissions Calculator: https://devtools.sortstoolstack.in/chmod-calculator
-- Secure Password and API Key Generator: https://devtools.sortstoolstack.in/password-api-key-generator
-- HTTP Header Inspector and Status Code Lookup: https://devtools.sortstoolstack.in/http-status-headers
-
-## Text and generators
-- Developer Case Converter and URL Slug Generator: https://devtools.sortstoolstack.in/text-case-slug-generator
-
-Privacy policy: https://devtools.sortstoolstack.in/privacy-policy
-Terms of use: https://devtools.sortstoolstack.in/terms
-About: https://devtools.sortstoolstack.in/about
-Contact: https://devtools.sortstoolstack.in/contact
+## Company and legal
+- About SORTS ToolStack: https://devtools.sortstoolstack.in/about/
+- Contact: https://devtools.sortstoolstack.in/contact/
+- Privacy Policy: https://devtools.sortstoolstack.in/privacy-policy/
+- Terms of Use: https://devtools.sortstoolstack.in/terms/
+- Disclaimer: https://devtools.sortstoolstack.in/disclaimer/

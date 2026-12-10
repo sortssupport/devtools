@@ -31,6 +31,7 @@ import { ecosystemApps } from '../data/ecosystemApps';
 const title = 'Developer, SEO & Writing Tools | DevTools';
 const description = 'Free browser-based developer, SEO, website, text, and writing tools. Create, analyze, and convert content privately in your browser.';
 const url = 'https://devtools.sortstoolstack.in';
+const trailingPath = (path: string) => path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
 const groups = [
   {
     title: 'JSON & Data',
@@ -112,7 +113,7 @@ const ecosystemIcons = {
   documents: FileSpreadsheet,
 };
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq} pageType="WebPage">
   <section class="home-hero">
     <span class="privacy-pill"><ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />Browser-based tools — no app-server uploads</span>
     <h1>Developer, SEO, and writing tools — without the busywork.</h1>
@@ -132,7 +133,7 @@ const ecosystemIcons = {
         {group.tools.map((tool) => {
           const Icon = tool.icon;
           return (
-            <a href={tool.href} class="tool-card" data-tool-card data-search={`${tool.title} ${tool.desc} ${group.title}`.toLowerCase()}>
+            <a href={trailingPath(tool.href)} class="tool-card" data-tool-card data-search={`${tool.title} ${tool.desc} ${group.title}`.toLowerCase()}>
               <span class:list={['tool-icon', `tone-${tool.tone}`]}><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
               <span class="tool-card-copy">
                 <h3>{tool.title}</h3>
@@ -147,7 +148,7 @@ const ecosystemIcons = {
 
   <section class="panel home-info">
     <h2>Privacy by design</h2>
-    <p>DevTools by <a href="https://sortstoolstack.in">SortsToolTech</a> is statically generated and served as portable assets at the CDN edge. Most parsing, comparison, writing, encoding, and analysis run in your browser. Optional URL fetches contact the URL you enter, and browser speech recognition may use the browser provider. The application does not maintain an account, database, or server-side upload endpoint.</p>
+    <p>DevTools by <a href="https://sortstoolstack.in/">SORTS ToolStack</a> is statically generated and served as portable assets at the CDN edge. Most parsing, comparison, writing, encoding, and analysis run in your browser. Optional URL fetches contact the URL you enter, and browser speech recognition may use the browser provider. The application does not maintain an account, database, or server-side upload endpoint.</p>
   </section>
   <section class="panel home-info">
     <h2>Frequently asked questions</h2>

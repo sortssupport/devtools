@@ -1,30 +1,34 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FaqList from '../components/FaqList.astro';
-const title = 'Privacy Policy | DevTools';
-const description = 'Read how DevTools by SortsToolTech handles browser-local tool inputs, analytics, advertising cookies, and privacy choices.';
+const title = 'Privacy Policy for DevTools | SORTS ToolStack';
+const description = 'Learn how SORTS ToolStack DevTools processes browser-local input, handles optional analytics and advertising, and supports privacy choices. Review practices and contact us.';
 const url = 'https://devtools.sortstoolstack.in/privacy-policy';
 const faq = [
-  { question: 'Are tool inputs uploaded or stored?', answer: 'Tool calculations happen in the browser and the application does not intentionally receive or store the content entered in tool workspaces.' },
-  { question: 'Does the site use cookies?', answer: 'Advertising or optional analytics providers may use cookies or similar technologies when enabled and configured.' },
-  { question: 'Can I opt out of personalized ads?', answer: 'Yes. Users can change browser cookie settings and manage personalized advertising through Google Ads Settings.' },
-  { question: 'How do I ask a privacy question?', answer: 'Contact SortsToolTech at sortssupport@gmail.com and avoid including sensitive data in your message.' },
+  { question: 'Are tool inputs uploaded or stored?', answer: 'Most tool calculations happen in your browser and the application does not intentionally receive or store content entered in tool workspaces. Optional external features are described on their pages.' },
+  { question: 'Does the site use cookies?', answer: 'Configured advertising or analytics providers may use cookies or similar technologies. Availability depends on the current site configuration and your browser choices.' },
+  { question: 'Can I opt out of personalized ads?', answer: 'You can manage browser cookies and personalized advertising through Google Ads Settings. Provider controls and regional privacy rights may also apply.' },
+  { question: 'How do I ask a privacy question?', answer: 'Contact SORTS ToolStack at sortssupport@gmail.com and do not include passwords, API keys, private files, or other sensitive data.' },
 ];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq} pageType="WebPage">
   <article class="panel" style="padding:28px;max-width:900px">
     <h1>Privacy Policy</h1>
     <p><b>Effective date:</b> December 6, 2026</p>
     <h2>Local processing</h2>
-    <p>DevTools is a web utility platform operated by <a href="https://sortstoolstack.in">SortsToolTech</a>. Tool inputs are processed in your browser. We do not intentionally receive or store JSON, YAML, CSV, JWTs, regex patterns, cron expressions, passwords, source code, or generated hashes on an application server.</p>
+    <p>DevTools is operated by <a href="https://sortstoolstack.in/">SORTS ToolStack</a>. Most tool inputs are processed within the browser tab and are not submitted to a DevTools application server. We do not intentionally receive or store JSON, YAML, CSV, JWTs, regex patterns, cron expressions, passwords, source code, or generated hashes on an application server.</p>
+    <h2>Features that use a browser permission or external service</h2>
+    <p>Some tools can request microphone access, make an optional request to a URL you enter, or rely on browser-provided speech recognition. Those actions may involve your browser or the remote service named on the relevant page. The site cannot control the privacy practices of those providers. Review their policies and permissions before using an optional feature.</p>
     <h2>Advertising cookies</h2>
     <p>When Google AdSense is enabled, Google and Google-affiliated third-party vendors, including through the DoubleClick cookie, may use cookies to serve ads based on prior visits to this or other websites. Google and its partners may collect advertising identifiers and aggregated ad interaction data when advertising is enabled. You can manage personalized advertising at <a href="https://adssettings.google.com">Google Ad Settings</a>. To opt out of other participating companies' interest-based advertising, visit <a href="https://www.aboutads.info">aboutads.info</a>.</p>
     <h2>Third-party vendors and analytics</h2>
-    <p>Third-party advertising and analytics vendors may collect aggregated page, device, or ad measurement data when enabled. Tool inputs such as JSON, YAML, CSV, JWTs, Base64 text, regex patterns, source code, and Markdown are processed 100% locally in the browser and are never transmitted to DevTools servers or advertising networks. External services operate under their own privacy policies.</p>
+    <p>When enabled, third-party advertising and analytics vendors may collect page, device, or aggregated measurement data under their own policies. This measurement is separate from the contents entered into ordinary local tool workspaces. We do not intentionally transmit those workspace inputs to DevTools servers or advertising networks. Optional browser features and external links remain subject to the applicable provider policies.</p>
     <h2>Opt-out choices</h2>
-    <p>You can control cookies through browser settings and provider opt-out tools. Blocking analytics or advertising cookies may affect nonessential measurement but does not prevent use of client-side tools.</p>
+    <p>You can control cookies through your browser settings and any provider opt-out tools available in your region. Blocking nonessential analytics or advertising cookies may affect measurement or ad personalization but does not prevent use of browser-based tools. You can also close the page or deny a browser permission to stop an optional feature.</p>
+    <h2>Retention and data requests</h2>
+    <p>Because normal tool inputs are processed locally, DevTools does not have a server-side copy of that content to retrieve or delete. Messages you send to support may contain the details you choose to provide and are handled for the purpose of replying and investigating the request. Please send only the minimum information required and remove secrets or personal data.</p>
     <h2>Contact</h2>
-    <p>For privacy or data-related questions, email <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a> or use the <a href="/contact">contact page</a>. Do not include passwords, tokens, or other sensitive information.</p>
+    <p>For privacy or data-related questions, email <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a> or visit the <a href="/contact/">contact page</a>. Do not include passwords, tokens, or other sensitive information.</p>
     <FaqList items={faq} />
   </article>
 </ToolLayout>

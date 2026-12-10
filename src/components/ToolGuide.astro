@@ -1,24 +1,33 @@
 ---
 interface Props { title: string; description: string; faq: { question: string; answer: string }[]; guide?: string; customGuide?: boolean }
-const { title, description, faq, guide = description, customGuide = false } = Astro.props;
+const { title, description, faq, guide = description } = Astro.props;
+const guideWordCount = guide.trim().split(/\s+/).filter(Boolean).length;
+const conciseGuide = guideWordCount >= 350;
+const shortGuide = guideWordCount < 60;
 ---
 <article class="panel" style="margin-top:24px;padding:24px 28px">
-  <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;letter-spacing:-0.01em">How to use {title}</h2>
-  {!customGuide && <ol style="line-height:1.75;padding-left:20px;color:var(--muted);font-size:14px">
-    <li>Enter or paste the source data in the input area.</li>
-    <li>Choose the available formatting or validation option.</li>
-    <li>Review the local result, then copy or download your output.</li>
-  </ol>}
-  <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">Why client-side processing protects your data</h3>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 12px">{description} Processing happens in this browser tab. DevTools does not receive, store, or transmit the content entered into this tool workspace.</p>
-  <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">{customGuide ? 'Practical guide and workflow' : 'Practical examples and common syntax errors'}</h3>
-  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">{guide}</p>
-  {!customGuide && <>
-    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">A practical workflow is to keep an untouched copy of important input, make one transformation at a time, and compare the output with the source before using it elsewhere. Start with a small representative example, include boundary cases such as empty values and non-ASCII text, and then test a larger real-world sample. If output differs from expectations, inspect the first reported error and check the selected mode, indentation, dialect, or delimiter before changing the source.</p>
-    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Privacy is built into this workflow: parsing, formatting, conversion, and previews run locally in the browser tab. DevTools does not send the editor contents to an application API. Avoid pasting secrets into shared or public computers, and remember that browser extensions, clipboard history, screen recording, or downloads are outside this page’s control. Clear the workspace before leaving a device if its local session is not trusted.</p>
-    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">Use the result as a development aid rather than as a substitute for testing in the destination system. Formatters may normalize spacing and syntax; converters may need schema-specific adjustments; previews should be reviewed before publication; and minification can change how code is displayed even when behavior is intended to remain the same. Validate output with the exact compiler, parser, database, or runtime that will consume it.</p>
-    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0">The browser-only design means this tool can work without creating an account or uploading a working file. For repeatable team workflows, keep source files under version control and use automated checks in addition to this page. Error messages are designed to guide correction, but not every downstream constraint can be inferred from a fragment of input. Confirm compatibility, licensing, and production readiness before shipping transformed content.</p>
+  <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;letter-spacing:-0.01em">What {title} does and when to use it</h2>
+  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 12px">{description}{!conciseGuide && <> It is useful when you need to inspect, prepare, or compare work without adding a separate desktop application to your workflow. Developers can use it during implementation and debugging; editors, students, and site owners can use the same controls to check content before it is shared or published. The result is intended to help with a focused task, not replace the review or validation performed by the system that ultimately consumes the output.</>}</p>
+
+  {!conciseGuide && <>
+    <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">A careful workflow</h3>
+    <ol style="line-height:1.75;padding-left:20px;color:var(--muted);font-size:14px">
+      <li>Keep an untouched copy of important source material, then enter a small representative sample in the workspace.</li>
+      <li>Choose the option that matches the actual format, comparison mode, language, or destination you are working with; defaults are not a substitute for checking those assumptions.</li>
+      <li>Review the first result and any warnings. Correct malformed input or configuration before testing a larger sample.</li>
+      <li>Try boundary cases that matter for this task, such as empty values, unusual punctuation, long lines, Unicode characters, or optional fields.</li>
+      <li>Copy or download only the output you have checked, and validate it in the target application, parser, browser, or publishing workflow.</li>
+    </ol>
   </>}
+
+  <h3 style="font-size:15px;font-weight:600;margin:20px 0 8px">Tool guidance and worked example</h3>
+  <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">{guide}</p>
+  {!conciseGuide && <>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">For a useful check, start with a short input whose expected result you can determine by hand. For example, take a small piece of representative source, apply one selected operation, and compare the displayed result with the intended change. A second sample should include one edge case relevant to the tool, such as a delimiter inside quoted data, a repeated term, a changed line, a boundary value, or a non-ASCII character. This makes it easier to distinguish an input problem from a setting that does not match your use case.</p>
+    <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0 0 10px">The page performs its normal workspace processing in this browser tab and does not upload pasted content to a DevTools application server. Any feature that explicitly requests a URL, microphone access, or another browser permission has its own limitations and is described on that tool page. Local processing does not protect content from a shared-device user, browser extensions, clipboard history, screenshots, or an insecure device. Avoid entering sensitive information on computers you do not control and clear the workspace when you finish.</p>
+    {shortGuide && <p style="line-height:1.7;color:var(--muted);font-size:14px;margin:0">Different consumers can impose rules that a standalone utility cannot infer. A syntactically valid result may still need a project-specific format, platform policy, or accessibility review. Preserve original work, inspect changes instead of overwriting source material, and test exported output in its destination. Treat any score or estimate as a prompt to investigate, not as a guarantee about performance, security, or reader behavior.</p>}
+  </>}
+
   <h3 style="font-size:15px;font-weight:600;margin:22px 0 12px">Frequently asked questions</h3>
   <div style="display:grid;gap:14px">
     {faq.map((item) => (

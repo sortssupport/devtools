@@ -10,6 +10,7 @@ const site = process.env.PUBLIC_SITE_URL || 'https://devtools.sortstoolstack.in'
 export default defineConfig({
   site,
   output: 'static',
+  trailingSlash: 'always',
   integrations: [react(), sitemap({ filter: (page) => !page.includes('/404') })],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: 'never' }

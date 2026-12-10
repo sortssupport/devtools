@@ -1,4 +1,4 @@
-# DevTools by SortsToolTech
+# DevTools by SORTS ToolStack
 
 A privacy-first developer utility workbench built with **Astro 5**, **React 19** islands, **TypeScript**, and **Tailwind CSS v4**. Most tool processing runs locally in the browser. Optional URL fetches contact the URL you enter, and browser speech recognition may use the browser provider; DevTools does not provide a server-side user-content upload endpoint.
 

@@ -1,29 +1,38 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FaqList from '../components/FaqList.astro';
-const title = 'Contact Support | DevTools';
-const description = 'Contact the DevTools team at SortsToolTech with feedback, corrections, or partnership questions.';
+const title = 'Contact DevTools Support | SORTS ToolStack';
+const description = 'Contact SORTS ToolStack DevTools for support, accessibility feedback, corrections, or privacy questions. Email sortssupport@gmail.com with a clear issue report.';
 const url = 'https://devtools.sortstoolstack.in/contact';
 const faq = [
-  { question: 'How can I contact DevTools support?', answer: 'Email sortssupport@gmail.com for support, feedback, corrections, or privacy and data questions.' },
-  { question: 'What should I include in a bug report?', answer: 'Describe the tool, steps to reproduce, expected behavior, and browser details; do not include private data.' },
-  { question: 'Can I send sensitive tool input for support?', answer: 'Please do not send credentials, tokens, private source files, or other sensitive values in a support request.' },
-  { question: 'Does submitting the form upload tool data?', answer: 'No. The form only sends the message you submit and is separate from the local tool workspaces.' },
+  { question: 'How can I contact DevTools support?', answer: 'Email sortssupport@gmail.com for support, feedback, corrections, accessibility notes, or privacy questions.' },
+  { question: 'What should I include in an issue report?', answer: 'Share the tool name and URL, the steps to reproduce, what you expected and observed, your browser and operating system, and a screenshot with private information removed.' },
+  { question: 'How quickly will I receive a reply?', answer: 'We aim to review and respond to support messages within five business days. Complex issues may take longer, and this is an estimate rather than a guaranteed service level.' },
+  { question: 'Should I email a password or API token to demonstrate a bug?', answer: 'No. Please do not email passwords, private keys, API tokens, personal identity documents, or other confidential data.' },
 ];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq} pageType="ContactPage">
   <article class="panel" style="padding:28px;max-width:760px">
     <h1>Contact DevTools Support</h1>
-    <p>DevTools is operated by <a href="https://sortstoolstack.in">SortsToolTech</a>. For general queries, feedback, corrections, or privacy and data questions, email <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>.</p>
-    <h2>Support form</h2>
-    <p class="muted">Messages are submitted through the configured FormSubmit email service. Do not include passwords, tokens, or private source data.</p>
-    <form action="https://formsubmit.co/sortssupport@gmail.com" method="POST" style="display:grid;gap:12px">
-      <input name="name" required placeholder="Name" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit" />
-      <input name="email" type="email" required placeholder="Email" style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit" />
-      <textarea name="message" required minlength="10" placeholder="Message" style="min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit"></textarea>
-      <input type="hidden" name="_subject" value="DevTools support inquiry" />
-      <button type="submit" style="padding:12px;border:0;border-radius:8px;background:#0891b2;color:white">Send message</button>
-    </form>
+    <p>SORTS ToolStack welcomes questions and thoughtful feedback about DevTools. For support, corrections, accessibility feedback, or privacy questions, email us directly:</p>
+    <section class="panel" aria-label="Email support" style="padding:20px;margin:18px 0">
+      <h2 style="margin-top:0">Email SORTS ToolStack support</h2>
+      <p><a href="mailto:sortssupport@gmail.com"><strong>sortssupport@gmail.com</strong></a></p>
+      <p class="muted">We aim to respond within five business days. Some issues need additional investigation, so this is an estimate and not a guaranteed response time.</p>
+    </section>
+    <h2>Help us reproduce an issue</h2>
+    <p>A concise report helps us understand what happened without exposing private project data. Please include:</p>
+    <ul>
+      <li>The tool name and the page URL.</li>
+      <li>The steps you followed, including any relevant option or mode.</li>
+      <li>What you expected and what actually happened, including any visible error text.</li>
+      <li>Your browser name/version and operating system.</li>
+      <li>An optional screenshot with private information obscured.</li>
+    </ul>
+    <p><strong>Please do not email passwords, private keys, API tokens, or personal identity documents.</strong> Remove credentials, customer information, and confidential source code from screenshots and examples. A small synthetic sample is usually enough to describe a problem.</p>
+    <h2>Follow SORTS ToolStack</h2>
+    <p><a href="https://www.instagram.com/sortstoolstack.in/" target="_blank" rel="noopener">Official SORTS ToolStack Instagram</a></p>
+    <p>YouTube <span class="badge">Coming soon</span></p>
     <FaqList items={faq} />
   </article>
 </ToolLayout>

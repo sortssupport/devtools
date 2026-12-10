@@ -1,26 +1,28 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FaqList from '../components/FaqList.astro';
-const title = 'About | DevTools';
-const description = 'Learn about DevTools, the browser-local developer utility platform operated by SortsToolTech.';
+const title = 'About DevTools | SORTS ToolStack Mission and Values';
+const description = 'Meet SORTS ToolStack and DevTools: practical digital utilities for students, educators, developers, and everyday users, designed for private browser-based work.';
 const url = 'https://devtools.sortstoolstack.in/about';
 const faq = [
-  { question: 'What is DevTools?', answer: 'DevTools is a browser-based platform operated by SortsToolTech for formatting, converting, comparing, and inspecting developer data.' },
-  { question: 'Does the service store tool inputs?', answer: 'No. The tools process entered data locally and do not send it to an application server.' },
-  { question: 'Do I need an account?', answer: 'No account is needed to use the available client-side tools.' },
-  { question: 'Which tools are available?', answer: 'The site includes JSON, XML, HTML, CSS, JavaScript, SQL, YAML, CSV, Markdown, JWT, regex, cron, and encoding utilities.' },
+  { question: 'What is SORTS ToolStack’s mission?', answer: 'Our mission is “Making Technology, Knowledge, and Digital Tools Easy for Everyone,” with practical resources for students, teachers, educators, developers, and everyday users.' },
+  { question: 'What is DevTools?', answer: 'DevTools is a collection of browser-based utilities for code, data, website checks, and writing workflows.' },
+  { question: 'Does DevTools upload my work?', answer: 'Most tool processing takes place in your browser and pasted content is not uploaded to a DevTools application server. Features that use browser permissions or external URL requests are identified on their pages.' },
+  { question: 'Do I need an account?', answer: 'No account is required to use the available DevTools utilities.' },
 ];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq} pageType="AboutPage">
   <article class="panel" style="padding:28px;max-width:900px">
     <h1>About DevTools</h1>
-    <p><a href="https://devtools.sortstoolstack.in">DevTools</a> is a privacy-first collection of browser-native developer utilities operated by <a href="https://sortstoolstack.in">SortsToolTech</a>. It is designed to reduce friction for frontend engineers, backend developers, QA specialists, and data professionals without creating an application server that stores their working data.</p>
-    <h2>Fast by default</h2>
-    <p>The site is statically generated and served as portable assets at the CDN edge. Interactive tools run in the browser, keeping navigation responsive and making each utility available without an account or a backend conversion service.</p>
-    <h2>Private by architecture</h2>
-    <p>Tool calculations execute in your browser. This reduces exposure for credentials, staging payloads, and private configuration. No content entered into a formatter or converter is sent to an application API.</p>
-    <h2>Built for practical work</h2>
-    <p>The suite covers data validation and formatting, code minification, conversion, comparison, JWT claim inspection, regex testing, cron prediction, Markdown preview, encoding, and hashing. Always review generated results in the target parser or runtime before shipping.</p>
+    <p><a href="https://sortstoolstack.in/">SORTS ToolStack</a> is built around the mission: <strong>“Making Technology, Knowledge, and Digital Tools Easy for Everyone.”</strong> We aim to make useful digital capabilities understandable and approachable for students, teachers, educators, developers, and everyday users.</p>
+    <h2>Why DevTools exists</h2>
+    <p>Small everyday tasks—formatting a data sample, checking a schedule, comparing two drafts, converting a color, or preparing content for a website—can interrupt focused work when they require a heavyweight application. DevTools brings these focused utilities together in one accessible site. Each page explains its main controls and limitations so people can make informed use of the output rather than treating an automated result as unexplained authority.</p>
+    <h2>Local browser-based processing</h2>
+    <p>DevTools is statically generated and its ordinary tool workspaces process entered text in the browser. Pasted code and files are not uploaded to a DevTools application server. Some capabilities, such as a browser-permitted URL fetch or speech recognition, can involve another website or browser provider; the relevant page explains those exceptions. This local-first approach avoids creating a server-side store of the content people work with, while still reminding users that browser extensions, shared-device access, and clipboard history are outside the site’s control.</p>
+    <h2>Designed for real workflows</h2>
+    <p>The collection includes formatters, converters, code and data utilities, text and writing tools, and website/SEO checks. Developers can inspect syntax and prepare examples; students and educators can work through common text or data transformations; site owners can review basic metadata and page structure. Use each utility as a convenient aid, preserve your original work, and validate results with the software or standards that apply to your task.</p>
+    <h2>Part of a wider toolkit</h2>
+    <p>DevTools is one of the properties in the SORTS ToolStack network. We continue to improve clarity, browser compatibility, and the usefulness of the tools based on feedback. To report a bug, suggest an improvement, or ask a question, visit <a href="/contact/">Contact</a> or email <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>.</p>
     <FaqList items={faq} />
   </article>
 </ToolLayout>

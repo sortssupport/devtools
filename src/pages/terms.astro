@@ -1,30 +1,36 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import FaqList from '../components/FaqList.astro';
-const title = 'Terms of Use | DevTools';
-const description = 'Terms for using DevTools by SortsToolTech, including responsibilities, limitations, and third-party services.';
+const title = 'DevTools Terms of Use | SORTS ToolStack';
+const description = 'Review SORTS ToolStack DevTools terms for permitted use, tool limitations, content responsibility, external services, and support contact details.';
 const url = 'https://devtools.sortstoolstack.in/terms';
 const faq = [
-  { question: 'Can I use the tools for professional work?', answer: 'Yes. You may use the utilities for lawful personal or professional development tasks, subject to these terms.' },
+  { question: 'Can I use the tools for professional work?', answer: 'Yes. You may use the utilities for lawful personal or professional tasks, subject to these terms and any applicable third-party license.' },
   { question: 'Are tool results guaranteed to be correct?', answer: 'No. Results are provided as-is and should be tested against the target runtime, parser, database, or project requirements.' },
   { question: 'Does JWT decoding verify a token?', answer: 'No. JWT decoding only displays encoded claims and does not verify signatures, issuer trust, or authorization.' },
-  { question: 'Are external services covered by these terms?', answer: 'External links, analytics, advertising, and form services are governed by their respective providers’ terms and policies.' },
+  { question: 'Are external services covered by these terms?', answer: 'External links, analytics, advertising, and browser speech services are governed by their respective providers’ terms and policies.' },
 ];
 ---
-<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq}>
+<ToolLayout title={title} description={description} canonical={url} url={url} faq={faq} pageType="WebPage">
   <article class="panel" style="padding:28px;max-width:900px">
     <h1>Terms of Use</h1>
     <p><b>Effective date:</b> December 6, 2026</p>
     <h2>Use of tools</h2>
-    <p>DevTools is a browser-based utility platform operated by <a href="https://sortstoolstack.in">SortsToolTech</a> for development, analysis, and formatting. You may use it for lawful personal or professional purposes.</p>
+    <p>DevTools is a browser-based utility platform operated by <a href="https://sortstoolstack.in/">SORTS ToolStack</a> for development, analysis, and formatting. By accessing or using the site, you agree to these terms. If you do not agree, discontinue use of the site.</p>
+    <h2>Permitted use and your content</h2>
+    <p>You may use the tools for lawful personal, educational, or professional purposes. You are responsible for having the rights and authorization needed to submit, transform, or publish any content you enter. Do not misuse the site, attempt to disrupt its availability, or use a generated result in violation of another person’s rights or applicable law.</p>
     <h2>No warranties</h2>
-    <p>The service is provided “as is” and “as available” without warranties of merchantability, fitness, accuracy, or uninterrupted operation. Developer utilities can have dialect-specific, data-type, or security limitations.</p>
+    <p>The service is provided “as is” and “as available” without warranties of merchantability, fitness, accuracy, or uninterrupted operation, to the extent permitted by law. Developer utilities can have dialect-specific, data-type, browser, or security limitations. You are responsible for checking output and keeping backups of important source material.</p>
     <h2>Not security verification</h2>
     <p>JWT decoding does not verify signatures or issuer trust. Hashes, generated values, and inferred schemas must be tested in the target environment. Cron predictions are informative and may differ from scheduler implementations.</p>
+    <h2>Privacy and optional features</h2>
+    <p>Most tools process content in your browser and do not send it to a DevTools application server. Some optional URL requests, browser permissions, analytics, or advertising may involve third parties as described in the <a href="/privacy-policy/">Privacy Policy</a>. Do not enter confidential data into a shared device or send it to support.</p>
     <h2>Limitation of liability</h2>
-    <p>To the maximum extent allowed by law, DevTools and SortsToolTech are not liable for indirect damages, data loss, production failures, or financial losses resulting from use or inability to use the site.</p>
+    <p>To the maximum extent allowed by law, DevTools and SORTS ToolStack are not liable for indirect damages, data loss, production failures, or financial losses resulting from use or inability to use the site. Nothing in these terms excludes liability that cannot legally be excluded.</p>
     <h2>External sites and advertising</h2>
-    <p>External links and advertisements are governed by their respective providers. No endorsement is implied.</p>
+    <p>External links and advertisements are governed by their respective providers. Links are offered for convenience and do not imply endorsement. We may update, suspend, or discontinue a tool or part of the site without notice.</p>
+    <h2>Changes and contact</h2>
+    <p>These terms may be revised as the site changes. Continued use after an update means you accept the revised terms to the extent permitted by applicable law. Questions about these terms can be sent to <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>.</p>
     <FaqList items={faq} />
   </article>
 </ToolLayout>

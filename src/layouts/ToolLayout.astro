@@ -34,13 +34,34 @@ interface Props {
   canonical: string;
   url: string;
   faq?: { question: string; answer: string }[];
+  pageType?: 'SoftwareApplication' | 'AboutPage' | 'ContactPage' | 'WebPage';
 }
 
-const { title, description, canonical, url, faq = [] } = Astro.props;
+const { title, description, canonical, url, faq = [], pageType = 'SoftwareApplication' } = Astro.props;
+const trailingPath = (path: string) => path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+const canonicalUrl = new URL(trailingPath(new URL(canonical).pathname), new URL(canonical).origin).toString();
+const schemaUrl = new URL(trailingPath(new URL(url).pathname), new URL(url).origin).toString();
+const titleSuffix = ' | DevTools by SORTS ToolStack';
+const titleBase = title.replace(/\s*\|\s*(?:DevTools|SORTS ToolStack)$/, '');
+const titlePrefixLimit = 60 - titleSuffix.length;
+const shortenedTitleBase = titleBase.length > titlePrefixLimit
+  ? titleBase.slice(0, titlePrefixLimit).replace(/\s+\S*$/, '')
+  : titleBase;
+const fullTitle = title.length >= 50 && title.length <= 60
+  ? title
+  : `${shortenedTitleBase}${titleSuffix}`;
+const descriptionExtra = ` Use ${titleBase.toLowerCase()} in your browser and review output in its intended environment.`;
+let extendedDescription = description;
+if (extendedDescription.length < 140) extendedDescription += descriptionExtra;
+if (extendedDescription.length < 140) extendedDescription += ' Verify results with the intended destination.';
+const metaDescription = extendedDescription.length > 160
+  ? `${extendedDescription.slice(0, 157).replace(/\s+\S*$/, '').replace(/[ ,;:.]+$/, '')}.`
+  : extendedDescription;
+const socialImage = 'https://devtools.sortstoolstack.in/devtools-logo.webp';
 const adsense = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID;
 const ga4 = import.meta.env.PUBLIC_GA4_ID;
 const cf = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const currentPath = trailingPath(Astro.url.pathname);
 const groups = [
   {
     name: 'JSON & Data',
@@ -120,6 +141,8 @@ const quickLinks = [
   { name: 'Diff', path: '/json-diff' },
   { name: 'SEO Tools', path: '/meta-tag-generator' },
   { name: 'Writing Tools', path: '/word-counter' },
+  { name: 'About', path: '/about' },
+  { name: 'Contact', path: '/contact' },
 ];
 const footerGroups = [
   { name: 'JSON & Data', tools: groups[0].tools },
@@ -134,33 +157,41 @@ const footerGroups = [
   { name: groups[7].name, tools: groups[7].tools },
   { name: groups[8].name, tools: groups[8].tools },
 ];
+const relatedToolLinks = [...new Map(
+  (groups.find((group) => group.tools.some((tool) => trailingPath(tool.path) === currentPath))?.tools ?? [])
+    .filter((tool) => trailingPath(tool.path) !== currentPath)
+    .concat(tools.filter((tool) => trailingPath(tool.path) !== currentPath))
+    .map((tool) => [trailingPath(tool.path), { ...tool, path: trailingPath(tool.path) }]),
+).values()].slice(0, 4);
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>{title}</title>
-  <meta name="description" content={description} />
+  <title>{fullTitle}</title>
+  <meta name="description" content={metaDescription} />
   <meta name="application-name" content="DevTools" />
   {adsense && <meta name="google-adsense-account" content={adsense} />}
-  <link rel="canonical" href={canonical} />
+  <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="DevTools by SortsToolTech" />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="DevTools by SORTS ToolStack" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={metaDescription} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={socialImage} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={metaDescription} />
+  <meta name="twitter:image" content={socialImage} />
   {adsense && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`} crossorigin="anonymous"></script>}
   {ga4 && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script><script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}',{send_page_view:true});`}></script></>}
   {cf && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cf })}></script>}
-  <SeoSchema title={title} description={description} url={url} faq={faq} />
+  <SeoSchema title={fullTitle} description={metaDescription} url={schemaUrl} faq={faq} pageType={pageType} />
   <script is:inline>
     if (localStorage.getItem('theme') === 'dark') {
       document.documentElement.classList.add('dark');
@@ -169,14 +200,14 @@ const footerGroups = [
 </head>
 <body>
   <header id="site-header" class="site-header">
-    <a href="/" class="brand-logo" aria-label="DevTools by SortsToolTech home">
+    <a href="/" class="brand-logo" aria-label="DevTools by SORTS ToolStack home">
       <img class="brand-mark" src="/devtools-logo.webp" alt="" width="34" height="34" decoding="async" />
       <span class="brand-name">DevTools</span>
-      <span class="brand-byline">by SortsToolTech</span>
+      <span class="brand-byline">by SORTS ToolStack</span>
     </a>
     <nav class="quick-nav" aria-label="Quick links">
       {quickLinks.map((link) => (
-        <a href={link.path} class:list={['quick-link', { 'quick-link-active': currentPath === link.path }]} aria-current={currentPath === link.path ? 'page' : undefined}>
+        <a href={trailingPath(link.path)} class:list={['quick-link', { 'quick-link-active': currentPath === trailingPath(link.path) }]} aria-current={currentPath === trailingPath(link.path) ? 'page' : undefined}>
           {link.name}
         </a>
       ))}
@@ -207,7 +238,7 @@ const footerGroups = [
               {group.tools.map((tool) => {
                 const Icon = tool.icon;
                 return (
-                  <a href={tool.path} class:list={['sidebar-link', { 'sidebar-link-active': currentPath === tool.path }]} aria-current={currentPath === tool.path ? 'page' : undefined}>
+                  <a href={trailingPath(tool.path)} class:list={['sidebar-link', { 'sidebar-link-active': currentPath === trailingPath(tool.path) }]} aria-current={currentPath === trailingPath(tool.path) ? 'page' : undefined}>
                     <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
                     <span>{tool.name}</span>
                   </a>
@@ -220,27 +251,34 @@ const footerGroups = [
     </aside>
 
     <main class="page-main">
-      {!['/privacy-policy', '/terms', '/about', '/contact'].includes(currentPath) && <AdSlot position="top-banner" />}
+      {!['/privacy-policy/', '/terms/', '/about/', '/contact/', '/disclaimer/'].includes(currentPath) && <AdSlot position="top-banner" />}
       <div class="main-content"><slot /></div>
+      {relatedToolLinks.length > 0 && !['/', '/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/'].includes(currentPath) && (
+        <nav class="panel" aria-label="Related tools" style="padding:18px 22px;margin:18px 24px">
+          <h2 style="margin-top:0">Related tools</h2>
+          <ul>{relatedToolLinks.map((tool) => <li><a href={tool.path}>{tool.name}</a></li>)}</ul>
+        </nav>
+      )}
       <footer class="site-footer">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="/" class="footer-brand-name">DevTools <span>by SortsToolTech</span></a>
+            <a href="/" class="footer-brand-name">DevTools <span>by SORTS ToolStack</span></a>
             <p>Most tools process input in your browser. Optional URL fetches and voice recognition may contact external services.</p>
-            <div class="footer-copyright">© {new Date().getFullYear()} SortsToolTech. All rights reserved.</div>
+            <div class="footer-copyright">© {new Date().getFullYear()} SORTS ToolStack. All rights reserved.</div>
           </div>
           {footerGroups.map((group) => (
             <div class="footer-col">
               <h2>{group.name}</h2>
-              {group.tools.map((tool) => <a href={tool.path} class="footer-link">{tool.name}</a>)}
+              {group.tools.map((tool) => <a href={trailingPath(tool.path)} class="footer-link">{tool.name}</a>)}
             </div>
           ))}
           <div class="footer-col">
             <h2>Company & Legal</h2>
-            <a href="/about" class="footer-link">About</a>
-            <a href="/contact" class="footer-link">Contact</a>
-            <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
-            <a href="/terms" class="footer-link">Terms of Service</a>
+            <a href="/about/" class="footer-link">About</a>
+            <a href="/contact/" class="footer-link">Contact</a>
+            <a href="/privacy-policy/" class="footer-link">Privacy Policy</a>
+            <a href="/terms/" class="footer-link">Terms of Service</a>
+            <a href="/disclaimer/" class="footer-link">Disclaimer</a>
             <a href="/sitemap-index.xml" class="footer-link">Sitemap</a>
           </div>
           <div class="footer-col">
@@ -251,7 +289,7 @@ const footerGroups = [
           </div>
         </div>
         <div class="footer-bottom">
-          <span class="footer-copyright">© {new Date().getFullYear()} SortsToolTech. All rights reserved.</span>
+          <span class="footer-copyright">© {new Date().getFullYear()} SORTS ToolStack. All rights reserved.</span>
           <span class="footer-copyright">Questions or data requests? <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a></span>
         </div>
       </footer>
@@ -297,7 +335,7 @@ const footerGroups = [
       if (!results) return;
       const normalized = query.trim().toLowerCase();
       const matches = tools.filter((tool) => [tool.name, tool.description, tool.category].filter(Boolean).join(' ').toLowerCase().includes(normalized));
-      results.innerHTML = matches.map((tool) => `<a href="${tool.path}" class="search-result">${tool.name}<span>↗</span></a>`).join('');
+      results.innerHTML = matches.map((tool) => `<a href="${tool.path === '/' ? '/' : `${tool.path.replace(/\/+$/, '')}/`}" class="search-result">${tool.name}<span>↗</span></a>`).join('');
       if (!matches.length) results.innerHTML = '<p class="search-empty">No tools found. Try another search.</p>';
     };
     document.getElementById('search-trigger')?.addEventListener('click', open);

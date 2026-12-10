@@ -65,7 +65,7 @@ function extractUnique(source: string, mode: ExtractMode, keyword: string, caseI
 }
 
 export default function LogExtractor() {
-  const [source, setSource] = useState('2024-01-15 ERROR 192.168.1.20 user=ops@example.com request=550e8400-e29b-41d4-a716-446655440000 https://example.com/api');
+  const [source, setSource] = useState('2024-01-15 ERROR 192.168.1.20 user=demo-user@sample.invalid request=550e8400-e29b-41d4-a716-446655440000 https://example.com/api');
   const [mode, setMode] = useState<ExtractMode>('ipv4');
   const [keyword, setKeyword] = useState('ERROR');
   const [caseInsensitive, setCaseInsensitive] = useState(true);

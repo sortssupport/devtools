@@ -1,0 +1,22 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+const title = 'DevTools Disclaimer and Tool Limitations | SORTS ToolStack';
+const description = 'Understand the limits of DevTools results, security tools, estimates, external services, and decisions made using browser-based utilities.';
+const url = 'https://devtools.sortstoolstack.in/disclaimer';
+---
+<ToolLayout title={title} description={description} canonical={url} url={url} pageType="WebPage">
+  <article class="panel" style="padding:28px;max-width:900px">
+    <h1>DevTools Disclaimer</h1>
+    <p>DevTools is provided by SORTS ToolStack as a collection of convenient browser-based utilities. The site and its outputs are provided for general informational and practical assistance. They are not professional, legal, financial, security, accessibility, or search-engine advice.</p>
+    <h2>Check every result</h2>
+    <p>Automated tools can have incomplete format support, browser-specific behavior, assumptions about input, or implementation limitations. A result that looks valid in a preview may not satisfy the exact rules of a production parser, compiler, database, scheduler, website, or publishing platform. Keep a safe copy of original content and independently review generated output before relying on or distributing it.</p>
+    <h2>Security and sensitive information</h2>
+    <p>Decoding a JSON Web Token does not verify its signature, issuer, or permissions. A displayed password-strength estimate is not a security guarantee, and a generated secret still needs secure storage, restricted access, and appropriate rotation. Do not use a formatter, analyzer, or any other utility as a substitute for a security review. Avoid entering sensitive content on a shared or untrusted device.</p>
+    <h2>Estimates and third-party behavior</h2>
+    <p>Search previews, text statistics, reading times, performance timings, color contrast checks, schedule predictions, and similar outputs are estimates or diagnostics. Search engines and other services may interpret the same content differently or change their rules. Optional URL fetches depend on the destination’s browser cross-origin settings. Browser speech-recognition providers may process audio under their own policies.</p>
+    <h2>Availability and external links</h2>
+    <p>We work to keep DevTools useful and available but do not guarantee uninterrupted access, error-free operation, or compatibility with every browser and device. External websites are outside our control, and linking to them does not imply endorsement. Review their terms and privacy notices before using them.</p>
+    <h2>Contact</h2>
+    <p>For a correction or question about this disclaimer, email <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>. Please do not email passwords, private keys, API tokens, or personal identity documents.</p>
+  </article>
+</ToolLayout>
